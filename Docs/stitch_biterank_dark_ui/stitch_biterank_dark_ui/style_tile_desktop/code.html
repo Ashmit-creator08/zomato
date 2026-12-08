@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BiteRank — Dark UI Style Tile</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#1a1b20",
+            "surface-bright": "#38393e",
+            "surface-tint": "#e9c17b",
+            "on-tertiary-fixed-variant": "#31466f",
+            "inverse-surface": "#e3e2e8",
+            "tertiary-fixed-dim": "#b1c6f6",
+            "primary-container": "#e8c07a",
+            "secondary-fixed": "#ffdad8",
+            "on-secondary-fixed": "#410007",
+            "error": "#ffb4ab",
+            "secondary-fixed-dim": "#ffb3b0",
+            "on-tertiary-fixed": "#001a41",
+            "surface-variant": "#343439",
+            "background": "#121317",
+            "inverse-primary": "#77591e",
+            "surface-dim": "#121317",
+            "on-error-container": "#ffdad6",
+            "surface-container": "#1f1f24",
+            "primary": "#ffdda5",
+            "primary-fixed-dim": "#e9c17b",
+            "on-surface-variant": "#d1c5b4",
+            "tertiary": "#d7e2ff",
+            "on-tertiary-container": "#3d527b",
+            "surface": "#121317",
+            "on-tertiary": "#193057",
+            "tertiary-fixed": "#d8e2ff",
+            "surface-container-highest": "#343439",
+            "inverse-on-surface": "#2f3035",
+            "on-primary-fixed": "#271900",
+            "secondary": "#ffb3b0",
+            "outline-variant": "#4e4639",
+            "on-background": "#e3e2e8",
+            "tertiary-container": "#b1c6f6",
+            "surface-container-lowest": "#0d0e12",
+            "on-primary-container": "#6a4d12",
+            "outline": "#9a8f80",
+            "on-secondary": "#680010",
+            "on-primary": "#422d00",
+            "on-primary-fixed-variant": "#5d4206",
+            "error-container": "#93000a",
+            "on-secondary-fixed-variant": "#92001b",
+            "on-error": "#690005",
+            "on-secondary-container": "#ff9e9c",
+            "on-surface": "#e3e2e8",
+            "secondary-container": "#96041d",
+            "surface-container-high": "#292a2e",
+            "primary-fixed": "#ffdea8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.25rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": [
+              "Playfair Display"
+            ],
+            "headline-md": [
+              "Playfair Display"
+            ],
+            "body-md": [
+              "Plus Jakarta Sans"
+            ],
+            "caption": [
+              "Plus Jakarta Sans"
+            ],
+            "label-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-sm": [
+              "Playfair Display"
+            ],
+            "display-lg": [
+              "Playfair Display"
+            ],
+            "label-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-lg": [
+              "Playfair Display"
+            ],
+            "title-md": [
+              "Plus Jakarta Sans"
+            ],
+            "body-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "display-lg-mobile": [
+              "Playfair Display"
+            ]
+          },
+          "fontSize": {
+            "headline-lg-mobile": [
+              "26px",
+              {
+                "lineHeight": "34px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "caption": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "500"
+              }
+            ],
+            "display-lg": [
+              "44px",
+              {
+                "lineHeight": "52px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .obsidian-card {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+    .obsidian-card-interactive {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+      transition: border-color 200ms ease, transform 200ms ease;
+    }
+    .obsidian-card-interactive:hover {
+      border-color: rgba(232, 192, 122, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen selection:bg-primary-container selection:text-on-primary-fixed">
+<header class="bg-surface dark:bg-surface bg-surface-container-low dark:bg-surface-container-low docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-4">
+<div class="flex items-center gap-3">
+<span class="text-headline-sm font-headline-sm text-on-surface dark:text-on-surface font-bold tracking-tight">BiteRank</span>
+<span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container text-outline font-label-sm text-label-sm">Dark UI Style Tile</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Discover</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Saved</a>
+</nav>
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg" data-icon="person">person</span>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 md:px-8 py-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+<div>
+<p class="font-label-sm text-label-sm text-primary tracking-widest uppercase mb-1">Design System • Bangalore Night-Out</p>
+<h1 class="font-display-lg text-display-lg text-on-surface">BiteRank Style Tile</h1>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+        Dark minimalism paired with tonal layering, editorial serif typography, and brushed obsidian glass surfaces.
+      </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<section class="lg:col-span-7 bg-surface-container-low rounded-xl p-6 obsidian-card flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">1. Color Palette</h2>
+<span class="font-caption text-caption text-outline">Tonal Layering &amp; Accents</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+<div class="bg-surface-container rounded-lg p-3 obsidian-card">
+<div class="h-14 rounded-lg bg-surface-container-lowest border border-outline-variant mb-2.5"></div>
+<p class="font-label-sm text-label-sm text-on-surface">App Background</p>
+<p class="font-caption text-caption text-outline">#0B0C10</p>
+</div>
+<div class="bg-surface-container rounded-lg p-3 obsidian-card">
+<div class="h-14 rounded-lg bg-surface-container-low border border-outline-variant mb-2.5"></div>
+<p class="font-label-sm text-label-sm text-on-surface">Card Surface</p>
+<p class="font-caption text-caption text-outline">#14161C</p>
+</div>
+<div class="bg-surface-container rounded-lg p-3 obsidian-card">
+<div class="h-14 rounded-lg bg-surface-container-high border border-outline-variant mb-2.5"></div>
+<p class="font-label-sm text-label-sm text-on-surface">Input / Panel</p>
+<p class="font-caption text-caption text-outline">#1C1F28</p>
+</div>
+<div class="bg-surface-container rounded-lg p-3 obsidian-card">
+<div class="h-14 rounded-lg bg-primary-container mb-2.5"></div>
+<p class="font-label-sm text-label-sm text-on-surface">Warm Gold Accent</p>
+<p class="font-caption text-caption text-outline">#E8C07A</p>
+</div>
+<div class="bg-surface-container rounded-lg p-3 obsidian-card">
+<div class="h-14 rounded-lg bg-secondary-container mb-2.5"></div>
+<p class="font-label-sm text-label-sm text-on-surface">Coral Brand/Rating</p>
+<p class="font-caption text-caption text-outline">#FF5A5F</p>
+</div>
+<div class="bg-surface-container rounded-lg p-3 obsidian-card">
+<div class="h-14 rounded-lg bg-on-surface mb-2.5"></div>
+<p class="font-label-sm text-label-sm text-on-surface">Heading Text</p>
+<p class="font-caption text-caption text-outline">#F4F1EA</p>
+</div>
+<div class="bg-surface-container rounded-lg p-3 obsidian-card">
+<div class="h-14 rounded-lg bg-on-surface-variant mb-2.5"></div>
+<p class="font-label-sm text-label-sm text-on-surface">Body Text</p>
+<p class="font-caption text-caption text-outline">#C8C3B8</p>
+</div>
+<div class="bg-surface-container rounded-lg p-3 obsidian-card">
+<div class="h-14 rounded-lg bg-outline mb-2.5"></div>
+<p class="font-label-sm text-label-sm text-on-surface">Caption Text</p>
+<p class="font-caption text-caption text-outline">#8A857A</p>
+</div>
+</div>
+</section>
+<section class="lg:col-span-5 bg-surface-container-low rounded-xl p-6 obsidian-card flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">2. Typography Scale</h2>
+<span class="font-caption text-caption text-outline">Serif + Geometric Sans</span>
+</div>
+<div class="space-y-4 divide-y divide-outline-variant/40">
+<div class="pt-1">
+<div class="flex items-baseline justify-between mb-1">
+<span class="font-label-sm text-label-sm text-primary">Display / Playfair Display</span>
+<span class="font-caption text-caption text-outline">44px / 600</span>
+</div>
+<p class="font-display-lg text-display-lg text-on-surface truncate">Candlelit Bangalore</p>
+</div>
+<div class="pt-3">
+<div class="flex items-baseline justify-between mb-1">
+<span class="font-label-sm text-label-sm text-primary">Headline / Playfair Display</span>
+<span class="font-caption text-caption text-outline">20px / 500</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface">Karavalli • The Conservatory</p>
+</div>
+<div class="pt-3">
+<div class="flex items-baseline justify-between mb-1">
+<span class="font-label-sm text-label-sm text-primary">UI Title / Plus Jakarta Sans</span>
+<span class="font-caption text-caption text-outline">16px / 600</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface">Curated Chef's Tasting Menu</p>
+</div>
+<div class="pt-3">
+<div class="flex items-baseline justify-between mb-1">
+<span class="font-label-sm text-label-sm text-primary">Body &amp; Caption / Plus Jakarta Sans</span>
+<span class="font-caption text-caption text-outline">14px &amp; 12px</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Intimate courtyard seating with artisanal cocktails.</p>
+<p class="font-caption text-caption text-outline mt-1">Indiranagar • ₹2,800 for two • Open until 1:00 AM</p>
+</div>
+</div>
+</section>
+<section class="lg:col-span-6 bg-surface-container-low rounded-xl p-6 obsidian-card flex flex-col justify-between gap-5">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">3. Buttons &amp; Controls</h2>
+<span class="font-caption text-caption text-outline">Interactive States</span>
+</div>
+<div class="space-y-3">
+<button class="w-full py-3 px-6 rounded-full bg-primary-container text-on-primary-fixed font-label-lg text-label-lg hover:bg-primary transition-colors duration-200 active:scale-95" type="button">
+            Find My Table
+          </button>
+<button class="w-full py-3 px-6 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label-lg text-label-lg hover:border-primary-container transition-colors duration-200 active:scale-95" type="button">
+            View Full Menu
+          </button>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-outline mb-2">Segmented Budget Control</p>
+<div class="grid grid-cols-4 gap-1 p-1 rounded-full bg-surface-container border border-outline-variant" id="budget-control">
+<button class="budget-btn py-2 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary-fixed transition-all" data-budget="Any" type="button">Any</button>
+<button class="budget-btn py-2 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all" data-budget="Low" type="button">Low</button>
+<button class="budget-btn py-2 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all" data-budget="Medium" type="button">Medium</button>
+<button class="budget-btn py-2 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all" data-budget="High" type="button">High</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-2">
+<button class="px-4 py-2 rounded-full bg-primary-container/15 border border-primary-container text-primary font-label-sm text-label-sm" type="button">
+              Indiranagar
+            </button>
+<button class="px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface transition-colors" type="button">
+              Rooftop
+            </button>
+<button class="px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface transition-colors" type="button">
+              Cocktails
+            </button>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+              4.6
+            </span>
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-container/20 border border-primary-container text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+              3.8
+            </span>
+</div>
+</div>
+</section>
+<section class="lg:col-span-6 bg-surface-container-low rounded-xl p-6 obsidian-card flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">4. Sample Recommendation Card</h2>
+<span class="font-caption text-caption text-outline">16–20px Radius • AI Curated</span>
+</div>
+<article class="bg-surface-container rounded-xl overflow-hidden obsidian-card-interactive">
+<div class="relative aspect-[16/10] w-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="An intimate, candlelit luxury fine-dining restaurant interior in Bangalore with warm amber pendant lights, dark obsidian stone tables, and artisanal plated coastal Indian cuisine. Deep charcoal shadows and warm gold highlights create a sophisticated night-out atmosphere, styled in dark minimalism with high-contrast editorial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAweZDQs0eDvGT7-fQlg5ygGfU-sWkzJ6sKwGzaE2J40AiBdmBqfaX1wbO5XV90MhIZdalP1Np3IpsZVrEG68KGLJ6C-g4BDZdex0YGU9bvJ7-6lQkqEJkC3WikJfX8SHJ-mYD2nt0jQRuHmqlz0gnBWxU5JHo4UGCTGX7n3yNc0GlZD-m8bxLSzd0yP2Sw6gGQHNjvEXFdHUDYcPyaVCBxTRSmY1J9GsKvL_QkNvc"/>
+<div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-fixed font-label-lg text-label-lg shadow-sm">
+              #1
+            </div>
+<div class="absolute top-3 right-3 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+              4.8
+            </div>
+</div>
+<div class="p-4 space-y-2.5">
+<div class="flex items-start justify-between gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">The Conservatory</h3>
+</div>
+<p class="font-caption text-caption text-outline">
+              Modern Indian • Indiranagar • ₹3,200 for two
+            </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              Matches your preference for intimate candlelit seating and craft cocktails. Known for its charred Malabar scallops and quiet courtyard ambiance after 9 PM.
+            </p>
+</div>
+</article>
+</section>
+</div>
+</main>
+<script>
+    document.querySelectorAll('.budget-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.budget-btn').forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary-fixed');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary-container', 'text-on-primary-fixed');
+        btn.classList.remove('text-on-surface-variant');
+      });
+    });
+  </script>
+</body></html>

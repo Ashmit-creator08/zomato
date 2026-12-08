@@ -102,6 +102,23 @@ def test_emoji_and_injection_text_are_safe(client):  # IN-11 / IN-12
     assert names <= {"Toscano", "Pasta Street", "Punjabi Tadka", "Steak House"}
 
 
+def test_biterank_frontend_is_served(client):
+    home = client.get("/")
+    assert home.status_code == 200
+    assert "text/html" in home.headers["content-type"]
+    assert b"BiteRank" in home.content
+    assert b"Where should we eat?" in home.content
+    assert b"/static/js/config.js" in home.content
+    assert home.content.index(b"/static/js/config.js") < home.content.index(b"/static/js/app.js")
+    css = client.get("/static/css/app.css")
+    js = client.get("/static/js/app.js")
+    config = client.get("/static/js/config.js")
+    assert css.status_code == 200 and "gold-slider" in css.text
+    assert js.status_code == 200 and "/api/v1/recommendations" in js.text
+    assert "API_BASE" in js.text
+    assert config.status_code == 200 and 'window.BITERANK_API_BASE = ""' in config.text
+
+
 def test_health_ok(client):
     data = client.get("/health").json()
     assert data["status"] == "ok" and data["restaurants"] == 12

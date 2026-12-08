@@ -1,6 +1,6 @@
 # docker compose up --build -d
-#   API: http://localhost:8000  (docs at /docs, health at /health)
-#   UI:  http://localhost:8501
+#   API + BiteRank UI: http://localhost:8000  (docs at /docs, health at /health)
+#   Streamlit UI:  http://localhost:8501
 # The Groq key is read from .env by the API container only; the UI calls the API.
 name: restaurant-recommender
 

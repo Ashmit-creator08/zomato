@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>BiteRank — Where should we eat?</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-low": "#1a1b20",
+            "surface-bright": "#38393e",
+            "surface-tint": "#e9c17b",
+            "primary-container": "#e8c07a",
+            "error": "#ffb4ab",
+            "surface-variant": "#343439",
+            "background": "#121317",
+            "surface-dim": "#121317",
+            "surface-container": "#1f1f24",
+            "primary": "#ffdda5",
+            "primary-fixed-dim": "#e9c17b",
+            "on-surface-variant": "#d1c5b4",
+            "surface": "#121317",
+            "surface-container-highest": "#343439",
+            "on-primary-fixed": "#271900",
+            "secondary": "#ffb3b0",
+            "outline-variant": "#4e4639",
+            "on-background": "#e3e2e8",
+            "surface-container-lowest": "#0d0e12",
+            "on-primary-container": "#6a4d12",
+            "outline": "#9a8f80",
+            "on-primary": "#422d00",
+            "error-container": "#93000a",
+            "on-error": "#690005",
+            "on-secondary-container": "#ff9e9c",
+            "on-surface": "#e3e2e8",
+            "secondary-container": "#96041d",
+            "surface-container-high": "#292a2e",
+            "primary-fixed": "#ffdea8"
+          },
+          borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+          spacing: {
+            "space-xl": "2rem", "space-md": "1rem", "space-lg": "1.5rem",
+            "space-sm": "0.5rem", "space-xs": "0.25rem", margin: "1.25rem", gutter: "1rem"
+          },
+          fontFamily: {
+            "headline-lg": ["Playfair Display"],
+            "headline-md": ["Playfair Display"],
+            "headline-sm": ["Playfair Display"],
+            "display-lg": ["Playfair Display"],
+            "body-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "caption": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"]
+          },
+          fontSize: {
+            "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "500" }],
+            "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "500" }],
+            "display-lg": ["44px", { lineHeight: "52px", letterSpacing: "-0.02em", fontWeight: "600" }],
+            "body-md": ["14px", { lineHeight: "22px", fontWeight: "400" }],
+            "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "caption": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+            "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }],
+            "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }],
+            "title-md": ["16px", { lineHeight: "24px", fontWeight: "600" }]
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/static/css/app.css"/>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased min-h-screen selection:bg-primary-container selection:text-on-primary-fixed">
+
+  <!-- LOGIN -->
+  <div id="view-login" class="view flex-col min-h-screen items-center justify-center relative overflow-hidden px-4">
+    <div aria-hidden="true" class="fixed inset-0 bg-cover bg-center scale-105 blur-2xl opacity-25 pointer-events-none" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=60')"></div>
+    <div aria-hidden="true" class="fixed inset-0 bg-gradient-to-b from-surface-container-lowest/80 via-surface-container-lowest/60 to-surface-container-lowest/95 pointer-events-none"></div>
+    <div aria-hidden="true" class="fixed inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute -top-24 -left-24 w-96 h-96 border border-outline-variant/20 rotate-12 bg-gradient-to-br from-primary-container/5 to-transparent"></div>
+      <div class="absolute top-1/3 -right-32 w-80 h-80 border border-outline-variant/15 -rotate-45 bg-gradient-to-tl from-surface-bright/10 to-transparent"></div>
+      <div class="absolute -bottom-28 left-1/4 w-72 h-72 border border-primary-container/10 rotate-45"></div>
+    </div>
+    <main class="relative z-10 w-full max-w-md my-space-xl">
+      <div class="relative glass-card bg-surface-container-low/90 backdrop-blur-xl border border-outline-variant/40 rounded-xl p-8 md:p-10 overflow-hidden">
+        <div aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-on-surface/15 to-transparent"></div>
+        <div class="flex items-center justify-center gap-2.5 mb-6">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-secondary-container/40 border border-on-secondary-container/30 text-on-secondary-container">
+            <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+          </span>
+          <span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">BiteRank</span>
+        </div>
+        <div class="text-center mb-8">
+          <h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Welcome back</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant">Sign in to access your curated evening tables.</p>
+        </div>
+        <form class="space-y-4" id="login-form" novalidate>
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="login-username">Username</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-title-md pointer-events-none">person</span>
+              <input autocomplete="username" class="w-full bg-surface-container border border-outline-variant/40 rounded-xl pl-11 pr-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="login-username" name="username" placeholder="Enter your username or email" required type="text"/>
+            </div>
+          </div>
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="login-password">Password</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-title-md pointer-events-none">lock</span>
+              <input autocomplete="current-password" class="w-full bg-surface-container border border-outline-variant/40 rounded-xl pl-11 pr-11 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="login-password" name="password" placeholder="Enter your password" required type="password"/>
+              <button aria-label="Toggle password visibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface p-1" data-toggle-password="login-password" type="button">
+                <span class="material-symbols-outlined text-title-md">visibility</span>
+              </button>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button class="font-label-sm text-label-sm text-primary hover:text-primary-fixed" id="forgot-password" type="button">Forgot password?</button>
+          </div>
+          <p class="hidden font-caption text-caption text-error text-center" id="login-feedback"></p>
+          <button class="w-full bg-primary-container hover:bg-primary text-on-primary-fixed font-label-lg text-label-lg rounded-full py-3.5 px-6 transition-all duration-200 active:scale-95" type="submit">Sign in</button>
+        </form>
+        <div class="relative flex items-center justify-center my-6">
+          <div class="w-full border-t border-outline-variant/30"></div>
+          <span class="px-4 bg-surface-container-low font-caption text-caption text-on-surface-variant whitespace-nowrap">Or continue with</span>
+          <div class="w-full border-t border-outline-variant/30"></div>
+        </div>
+        <div class="flex items-center justify-center gap-4">
+          <button class="guest-login w-12 h-12 rounded-full bg-surface-container border border-outline-variant/40 hover:border-primary-container/60 flex items-center justify-center text-on-surface font-label-lg" data-guest="Google" type="button">G</button>
+          <button class="guest-login w-12 h-12 rounded-full bg-surface-container border border-outline-variant/40 hover:border-primary-container/60 flex items-center justify-center text-on-surface font-label-lg" data-guest="Facebook" type="button">f</button>
+          <button class="guest-login w-12 h-12 rounded-full bg-surface-container border border-outline-variant/40 hover:border-primary-container/60 flex items-center justify-center text-on-surface font-label-lg" data-guest="X" type="button">X</button>
+        </div>
+        <p class="text-center mt-8 font-body-md text-body-md text-on-surface-variant">
+          New here?
+          <a class="font-label-lg text-label-lg text-primary hover:text-primary-fixed ml-1" href="#/signup">Create account</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- SIGN UP -->
+  <div id="view-signup" class="view flex-col min-h-screen items-center justify-center relative overflow-x-hidden px-4">
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+      <div class="absolute inset-0 bg-cover bg-center opacity-25 blur-sm scale-105" style="background-image: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1600&q=60')"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-surface-container-lowest/85 via-surface-container-lowest/75 to-surface-container-lowest/95"></div>
+      <div class="geometric-shard absolute -top-24 -left-24 w-96 h-96 opacity-40 rotate-12"></div>
+      <div class="geometric-shard absolute bottom-10 -right-20 w-80 h-80 opacity-30 -rotate-12"></div>
+    </div>
+    <main class="relative z-10 w-full max-w-md mx-4 my-8">
+      <div class="glass-card bg-surface-container-low/90 backdrop-blur-xl border border-outline-variant/40 rounded-xl p-8 md:p-10">
+        <div class="flex items-center justify-center gap-2.5 mb-6">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-secondary-container/40 border border-on-secondary-container/30 text-on-secondary-container">
+            <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+          </span>
+          <span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">BiteRank</span>
+        </div>
+        <div class="text-center mb-8">
+          <h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Create your account</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant">Curated nocturnal dining across Bangalore</p>
+        </div>
+        <form class="space-y-4" id="signup-form" novalidate>
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="signup-name">Full name</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline pointer-events-none">person</span>
+              <input class="w-full bg-surface-container border border-outline-variant/40 rounded-xl pl-11 pr-4 py-3 font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="signup-name" name="name" placeholder="Aarav Mehta" required type="text"/>
+            </div>
+          </div>
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="signup-email">Email address</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline pointer-events-none">mail</span>
+              <input class="w-full bg-surface-container border border-outline-variant/40 rounded-xl pl-11 pr-4 py-3 font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="signup-email" name="email" placeholder="aarav@example.com" required type="email"/>
+            </div>
+          </div>
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="signup-username">Username</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline pointer-events-none">alternate_email</span>
+              <input class="w-full bg-surface-container border border-outline-variant/40 rounded-xl pl-11 pr-4 py-3 font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="signup-username" name="username" placeholder="aarav_dines" required type="text"/>
+            </div>
+          </div>
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="signup-password">Password</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline pointer-events-none">lock</span>
+              <input class="w-full bg-surface-container border border-outline-variant/40 rounded-xl pl-11 pr-11 py-3 font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="signup-password" name="password" placeholder="Create a password" required type="password"/>
+              <button aria-label="Toggle password visibility" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-outline" data-toggle-password="signup-password" type="button">
+                <span class="material-symbols-outlined">visibility</span>
+              </button>
+            </div>
+          </div>
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="signup-confirm">Confirm password</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline pointer-events-none">lock_reset</span>
+              <input class="w-full bg-surface-container border border-outline-variant/40 rounded-xl pl-11 pr-11 py-3 font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="signup-confirm" name="confirm-password" placeholder="Repeat your password" required type="password"/>
+              <button aria-label="Toggle confirm password visibility" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-outline" data-toggle-password="signup-confirm" type="button">
+                <span class="material-symbols-outlined">visibility</span>
+              </button>
+            </div>
+          </div>
+          <p class="hidden font-caption text-caption text-center pt-1" id="signup-feedback"></p>
+          <div class="pt-2">
+            <button class="w-full bg-primary-container hover:bg-primary text-on-primary-fixed font-label-lg py-3.5 px-6 rounded-full transition-all duration-200 active:scale-95" type="submit">Create account</button>
+          </div>
+        </form>
+        <div class="mt-7 pt-6 border-t border-outline-variant/30 text-center">
+          <p class="font-body-md text-body-md text-on-surface-variant">
+            Already have an account?
+            <a class="font-label-lg text-label-lg text-primary-container hover:text-primary ml-1" href="#/login">Sign in</a>
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- APP (discover / loading / results / empty) -->
+  <div id="view-app" class="view flex-col min-h-screen">
+    <header class="sticky top-0 z-40 w-full bg-surface-container-low">
+      <nav class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-4">
+        <a class="flex items-center gap-2.5" href="#/discover">
+          <span class="flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high text-secondary">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+          </span>
+          <span class="text-headline-sm font-headline-sm text-on-surface font-bold tracking-tight">BiteRank</span>
+        </a>
+        <div class="flex items-center gap-8">
+          <div class="hidden md:flex items-center gap-7">
+            <a class="text-label-lg font-label-lg text-primary font-semibold border-b-2 border-primary pb-1" href="#/discover">Discover</a>
+            <span aria-disabled="true" class="text-label-lg font-label-lg text-on-surface-variant opacity-50 cursor-not-allowed select-none" title="Coming soon">Saved</span>
+          </div>
+          <div class="relative">
+            <button class="relative flex items-center justify-center w-9 h-9 rounded-full overflow-hidden ring-1 ring-outline-variant/60 hover:ring-primary/60 bg-surface-container-high text-on-surface-variant" id="avatar-btn" type="button">
+              <span class="material-symbols-outlined">person</span>
+            </button>
+            <div class="hidden absolute right-0 mt-2 w-44 bg-surface-container-high border border-outline-variant/50 rounded-xl py-1 shadow-xl z-50" id="avatar-menu">
+              <p class="px-4 py-2 font-caption text-caption text-outline truncate" id="session-name"></p>
+              <button class="w-full text-left px-4 py-2 text-body-md text-on-surface hover:bg-surface-bright" id="sign-out-btn" type="button">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <div id="error-banner" class="hidden w-full max-w-7xl mx-auto px-4 md:px-8 pt-6"></div>
+
+    <!-- Discover form -->
+    <main id="panel-form" class="flex-1 flex flex-col items-center justify-center px-4 md:px-8 py-12">
+      <div class="w-full max-w-2xl mx-auto">
+        <div class="text-center mb-8">
+          <h1 class="font-display-lg text-display-lg text-on-surface tracking-tight mb-3">Where should we eat?</h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant">Real Bangalore listings, ranked by AI for your taste.</p>
+        </div>
+        <form class="bg-surface-container-low rounded-xl border border-outline-variant/40 p-6 md:p-8 obsidian-card space-y-6" id="biteRankForm">
+          <div class="relative">
+            <label class="block font-label-lg text-label-lg text-on-surface mb-2" for="locationInput">
+              Location <span class="text-secondary">*</span>
+            </label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">location_on</span>
+              <input autocomplete="off" class="w-full bg-surface-container text-on-surface placeholder-outline border border-outline-variant/40 rounded-xl pl-10 pr-10 py-3 font-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="locationInput" placeholder="Indiranagar, Bangalore" required type="text"/>
+              <span class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">expand_more</span>
+            </div>
+            <ul class="hidden absolute z-30 mt-1.5 w-full bg-surface-container-high border border-outline-variant/50 rounded-xl py-1.5 max-h-52 overflow-y-auto shadow-xl" id="dropdown-location"></ul>
+          </div>
+          <div class="relative">
+            <label class="block font-label-lg text-label-lg text-on-surface mb-2" for="cuisineInput">Cuisine</label>
+            <div class="bg-surface-container border border-outline-variant/40 rounded-xl px-3 py-2 flex flex-wrap items-center gap-2 focus-within:border-primary-container focus-within:ring-1 focus-within:ring-primary-container">
+              <div class="flex flex-wrap items-center gap-1.5" id="cuisineTags"></div>
+              <input autocomplete="off" class="flex-1 min-w-[140px] bg-transparent text-on-surface placeholder-outline border-0 p-1 font-body-md focus:ring-0 focus:outline-none" id="cuisineInput" placeholder="Any cuisine" type="text"/>
+            </div>
+            <div class="hidden absolute z-30 mt-1.5 w-full bg-surface-container-high border border-outline-variant/50 rounded-xl p-2 flex flex-wrap gap-1.5 shadow-xl" id="dropdown-cuisine"></div>
+            <p class="mt-1.5 font-caption text-caption text-outline">Type or select cuisines separated by commas (e.g. Italian, Chinese).</p>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-label-lg text-label-lg text-on-surface">Budget</span>
+              <span class="font-caption text-caption text-outline">Cost is for two</span>
+            </div>
+            <div aria-label="Budget" class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-surface-container p-1.5 rounded-xl border border-outline-variant/30" id="budgetControl" role="radiogroup">
+              <button class="budget-btn py-2 px-3 rounded-lg font-label-sm text-label-sm bg-primary-container/15 text-primary border border-primary-container" data-budget="" type="button">Any</button>
+              <button class="budget-btn py-2 px-3 rounded-lg font-label-sm text-label-sm text-on-surface-variant border border-transparent hover:text-on-surface" data-budget="low" type="button">Low (up to ₹400)</button>
+              <button class="budget-btn py-2 px-3 rounded-lg font-label-sm text-label-sm text-on-surface-variant border border-transparent hover:text-on-surface" data-budget="medium" type="button">Medium (₹401–₹1,000)</button>
+              <button class="budget-btn py-2 px-3 rounded-lg font-label-sm text-label-sm text-on-surface-variant border border-transparent hover:text-on-surface" data-budget="high" type="button">High (over ₹1,000)</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <label class="font-label-lg text-label-lg text-on-surface" for="ratingSlider">Minimum rating</label>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm border border-outline-variant/40">
+                  <span class="material-symbols-outlined text-secondary text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span id="ratingValue">3.5</span>
+                </span>
+              </div>
+              <input class="gold-slider w-full cursor-pointer" id="ratingSlider" max="5.0" min="0.0" step="0.1" type="range" value="3.5"/>
+              <div class="flex justify-between mt-1.5 font-caption text-caption text-outline">
+                <span>0.0</span><span>2.5</span><span>5.0</span>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-label-lg text-label-lg text-on-surface">Number of results</span>
+                <span class="font-caption text-caption text-outline">1–10</span>
+              </div>
+              <div class="flex items-center justify-between bg-surface-container border border-outline-variant/40 rounded-xl px-3 py-2">
+                <button aria-label="Decrease results" class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface hover:text-primary flex items-center justify-center" id="resultsDec" type="button">
+                  <span class="material-symbols-outlined text-[18px]">remove</span>
+                </button>
+                <span class="font-title-md text-title-md text-on-surface tabular-nums" id="resultsValue">5</span>
+                <button aria-label="Increase results" class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface hover:text-primary flex items-center justify-center" id="resultsInc" type="button">
+                  <span class="material-symbols-outlined text-[18px]">add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="block font-label-lg text-label-lg text-on-surface mb-2" for="anythingElseInput">Anything else?</label>
+            <input class="w-full bg-surface-container text-on-surface placeholder-outline border border-outline-variant/40 rounded-xl px-4 py-3 font-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="anythingElseInput" maxlength="500" placeholder="family-friendly, quick service, good for groups…" type="text"/>
+            <p class="mt-1.5 font-caption text-caption text-outline">Soft preference. AI uses this to rank; it never overrides the filters.</p>
+          </div>
+          <div class="pt-2">
+            <button class="w-full py-3.5 px-6 rounded-full bg-primary-container text-on-primary font-label-lg hover:bg-primary transition-all duration-200 active:scale-[0.99] flex items-center justify-center gap-2" id="submit-btn" type="submit">
+              <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+              <span>Find restaurants</span>
+            </button>
+          </div>
+        </form>
+        <footer class="mt-6 text-center">
+          <p class="font-caption text-caption text-outline tracking-wide" id="status-footer">Loading restaurants…</p>
+        </footer>
+      </div>
+    </main>
+
+    <!-- Loading -->
+    <section id="panel-loading" class="hidden w-full max-w-7xl mx-auto px-4 md:px-8 pb-12">
+      <div class="flex items-center justify-center gap-3 py-6 text-primary">
+        <span class="material-symbols-outlined animate-pulse" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+        <p class="font-label-lg text-label-lg">Finding and ranking restaurants… <span id="elapsed-timer">0.0 s</span></p>
+      </div>
+      <div class="space-y-4">
+        <article class="bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant/25 obsidian-card p-6">
+          <div class="h-6 w-2/5 rounded-lg skeleton-shimmer mb-3"></div>
+          <div class="h-4 w-3/5 rounded-lg skeleton-shimmer mb-2"></div>
+          <div class="h-16 w-full rounded-lg skeleton-shimmer"></div>
+        </article>
+        <article class="bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant/25 obsidian-card p-6">
+          <div class="h-6 w-1/2 rounded-lg skeleton-shimmer mb-3"></div>
+          <div class="h-4 w-2/5 rounded-lg skeleton-shimmer mb-2"></div>
+          <div class="h-16 w-full rounded-lg skeleton-shimmer"></div>
+        </article>
+        <article class="bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant/25 obsidian-card p-6">
+          <div class="h-6 w-1/3 rounded-lg skeleton-shimmer mb-3"></div>
+          <div class="h-4 w-1/2 rounded-lg skeleton-shimmer"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Results / empty -->
+    <main id="panel-results" class="hidden flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-6 space-y-6">
+      <section aria-label="Active filters" class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2" id="filter-chips"></div>
+        <button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface font-label-sm hover:border-primary/60 hover:text-primary" id="edit-filters-btn" type="button">
+          <span class="material-symbols-outlined text-base">tune</span>
+          Edit filters
+        </button>
+      </section>
+      <section id="ai-summary" class="hidden obsidian-card rounded-xl bg-surface-container-low border border-outline-variant/40 p-6 md:p-7"></section>
+      <section aria-label="Ranked restaurant recommendations" class="space-y-4" id="result-cards"></section>
+      <div id="empty-state" class="hidden obsidian-card w-full max-w-lg mx-auto bg-surface-container-low rounded-[20px] px-8 py-12 md:px-12 md:py-14 text-center flex flex-col items-center">
+        <h2 class="font-headline-md text-headline-md text-on-surface tracking-tight mb-3">No restaurants matched your preferences.</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md mb-8">Try a wider location, lower the rating, or set cuisine to Any.</p>
+        <button class="inline-flex items-center justify-center rounded-full bg-primary-container text-on-primary-fixed font-label-lg px-8 py-3 hover:bg-primary" id="relax-filters-btn" type="button">Relax filters</button>
+      </div>
+      <footer class="pt-4 pb-8 border-t border-outline-variant/30 text-outline font-caption text-caption" id="results-meta"></footer>
+    </main>
+  </div>
+
+  <!-- Detail drawer -->
+  <div id="detail-overlay" class="hidden fixed inset-0 bg-surface-container-lowest/80 backdrop-blur-sm z-50 items-stretch justify-end p-4 md:p-6">
+    <aside aria-labelledby="restaurant-title" aria-modal="true" class="relative w-full max-w-2xl h-full max-h-[960px] bg-surface-container-low border border-outline-variant/40 rounded-xl shadow-2xl flex flex-col overflow-hidden ml-auto" role="dialog">
+      <div class="relative h-52 w-full shrink-0 bg-surface-container">
+        <img alt="" class="w-full h-full object-cover" id="detail-image"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/40 to-transparent"></div>
+        <div class="absolute top-4 left-5 right-5 flex items-center justify-between">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-fixed font-label-lg" id="detail-rank">#1</span>
+          <button aria-label="Close restaurant details" class="w-10 h-10 rounded-full bg-surface-container-lowest/80 hover:bg-surface-container-high border border-outline-variant/50 text-on-surface flex items-center justify-center" id="detail-close" type="button">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 overflow-y-auto px-6 md:px-8 pb-8 pt-2 space-y-6" id="detail-body"></div>
+    </aside>
+  </div>
+
+  <script src="/static/js/config.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

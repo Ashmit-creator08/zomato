@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BiteRank — No Restaurants Matched</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#1a1b20",
+            "surface-bright": "#38393e",
+            "surface-tint": "#e9c17b",
+            "on-tertiary-fixed-variant": "#31466f",
+            "inverse-surface": "#e3e2e8",
+            "tertiary-fixed-dim": "#b1c6f6",
+            "primary-container": "#e8c07a",
+            "secondary-fixed": "#ffdad8",
+            "on-secondary-fixed": "#410007",
+            "error": "#ffb4ab",
+            "secondary-fixed-dim": "#ffb3b0",
+            "on-tertiary-fixed": "#001a41",
+            "surface-variant": "#343439",
+            "background": "#121317",
+            "inverse-primary": "#77591e",
+            "surface-dim": "#121317",
+            "on-error-container": "#ffdad6",
+            "surface-container": "#1f1f24",
+            "primary": "#ffdda5",
+            "primary-fixed-dim": "#e9c17b",
+            "on-surface-variant": "#d1c5b4",
+            "tertiary": "#d7e2ff",
+            "on-tertiary-container": "#3d527b",
+            "surface": "#121317",
+            "on-tertiary": "#193057",
+            "tertiary-fixed": "#d8e2ff",
+            "surface-container-highest": "#343439",
+            "inverse-on-surface": "#2f3035",
+            "on-primary-fixed": "#271900",
+            "secondary": "#ffb3b0",
+            "outline-variant": "#4e4639",
+            "on-background": "#e3e2e8",
+            "tertiary-container": "#b1c6f6",
+            "surface-container-lowest": "#0d0e12",
+            "on-primary-container": "#6a4d12",
+            "outline": "#9a8f80",
+            "on-secondary": "#680010",
+            "on-primary": "#422d00",
+            "on-primary-fixed-variant": "#5d4206",
+            "error-container": "#93000a",
+            "on-secondary-fixed-variant": "#92001b",
+            "on-error": "#690005",
+            "on-secondary-container": "#ff9e9c",
+            "on-surface": "#e3e2e8",
+            "secondary-container": "#96041d",
+            "surface-container-high": "#292a2e",
+            "primary-fixed": "#ffdea8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.25rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Playfair Display"],
+            "headline-md": ["Playfair Display"],
+            "body-md": ["Plus Jakarta Sans"],
+            "caption": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Playfair Display"],
+            "display-lg": ["Playfair Display"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Playfair Display"],
+            "title-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Playfair Display"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+            "display-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .obsidian-card {
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<header class="sticky top-0 z-40 w-full bg-surface-container-low dark:bg-surface-container-low">
+<nav aria-label="Primary Navigation" class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-4">
+<div class="flex items-center gap-10">
+<a class="text-headline-sm font-headline-sm font-bold tracking-tight text-on-surface dark:text-on-surface" href="#">
+          BiteRank
+        </a>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-label-lg font-label-lg text-primary dark:text-primary font-semibold border-b-2 border-primary dark:border-primary pb-1 hover:text-primary dark:hover:text-primary transition-colors duration-200 active:scale-95 transition-all duration-150" href="#">
+            Discover
+          </a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant pb-1 hover:text-primary dark:hover:text-primary transition-colors duration-200 active:scale-95 transition-all duration-150" href="#">
+            Saved
+          </a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button aria-label="User profile avatar" class="rounded-full p-0.5 ring-1 ring-outline-variant/50 hover:ring-primary-container/60 transition-all duration-200 active:scale-95" type="button">
+<img alt="User profile avatar" class="w-9 h-9 rounded-full object-cover" data-alt="Editorial portrait of a stylish young diner in a dimly lit upscale Bangalore lounge, warm ambient candlelight reflecting softly on dark minimalist attire, shallow depth of field, refined luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy0u4PCK3BPJT5UM_qmS1KWBVFnfs0RB4_CIZGc-O77r-ppve22HnkebnNtcHU0w5rzkKMCqrzPXEsTV5CrynVlowntwhWc9zrlEkgSj9iPuDjPoKXl43Ue7QEyCL2LVO8on5beyyxUIgh2FO8G43uHsA9IUHrGT4gathGXn7YmYdiCTIRXfVwNd2f4x5YUSHu0YZZFPNlFkguxUnxl8qyKxp8nVM-pLFmSHl6tH0"/>
+</button>
+</div>
+</nav>
+</header>
+<section aria-label="Active Filters" class="w-full max-w-7xl mx-auto px-4 md:px-8 pt-6 pb-2">
+<div class="flex flex-wrap items-center justify-between gap-3" id="filter-bar">
+<div class="flex flex-wrap items-center gap-2.5" id="active-chips">
+<span class="text-caption font-caption text-outline mr-1">Active filters:</span>
+<button class="filter-chip inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 bg-primary-container/10 border border-primary-container/60 text-primary font-label-sm text-label-sm hover:bg-primary-container/20 transition-colors duration-200 active:scale-95" data-filter="location" type="button">
+<span>Indiranagar</span>
+<span class="material-symbols-outlined text-[15px] leading-none" data-icon="close">close</span>
+</button>
+<button class="filter-chip inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 bg-primary-container/10 border border-primary-container/60 text-primary font-label-sm text-label-sm hover:bg-primary-container/20 transition-colors duration-200 active:scale-95" data-filter="rating" type="button">
+<span>4.8+ Rating</span>
+<span class="material-symbols-outlined text-[15px] leading-none" data-icon="close">close</span>
+</button>
+<button class="filter-chip inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 bg-primary-container/10 border border-primary-container/60 text-primary font-label-sm text-label-sm hover:bg-primary-container/20 transition-colors duration-200 active:scale-95" data-filter="cuisine" type="button">
+<span>Nikkei</span>
+<span class="material-symbols-outlined text-[15px] leading-none" data-icon="close">close</span>
+</button>
+<button class="filter-chip inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 bg-primary-container/10 border border-primary-container/60 text-primary font-label-sm text-label-sm hover:bg-primary-container/20 transition-colors duration-200 active:scale-95" data-filter="price" type="button">
+<span>Fine Dining</span>
+<span class="material-symbols-outlined text-[15px] leading-none" data-icon="close">close</span>
+</button>
+</div>
+<button class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors duration-200 px-2 py-1" id="clear-all-btn" type="button">
+        Clear all
+      </button>
+</div>
+</section>
+<main class="flex-1 flex items-center justify-center w-full max-w-7xl mx-auto px-4 md:px-8 py-12">
+<div class="obsidian-card w-full max-w-lg bg-surface-container-low rounded-[20px] px-8 py-12 md:px-12 md:py-14 text-center flex flex-col items-center">
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight mb-3">
+        No restaurants matched your preferences.
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md mb-8">
+        Try a wider location, lower the rating, or set cuisine to Any.
+      </p>
+<button class="inline-flex items-center justify-center rounded-full bg-primary-container text-on-primary-fixed font-label-lg text-label-lg px-8 py-3 hover:bg-primary transition-colors duration-200 active:scale-95" id="relax-filters-btn" type="button">
+        Relax filters
+      </button>
+</div>
+</main>
+<script>
+    (function () {
+      const chipsContainer = document.getElementById('active-chips');
+      const relaxBtn = document.getElementById('relax-filters-btn');
+      const clearAllBtn = document.getElementById('clear-all-btn');
+
+      chipsContainer.addEventListener('click', function (e) {
+        const chip = e.target.closest('.filter-chip');
+        if (chip) {
+          chip.remove();
+        }
+      });
+
+      function relaxFilters() {
+        const ratingChip = chipsContainer.querySelector('[data-filter="rating"]');
+        const cuisineChip = chipsContainer.querySelector('[data-filter="cuisine"]');
+        if (ratingChip) {
+          ratingChip.querySelector('span:first-child').textContent = '4.2+ Rating';
+        }
+        if (cuisineChip) {
+          cuisineChip.querySelector('span:first-child').textContent = 'Any Cuisine';
+        }
+      }
+
+      relaxBtn.addEventListener('click', relaxFilters);
+
+      clearAllBtn.addEventListener('click', function () {
+        const chips = chipsContainer.querySelectorAll('.filter-chip');
+        chips.forEach(function (chip) {
+          chip.remove();
+        });
+      });
+    })();
+  </script>
+</body></html>

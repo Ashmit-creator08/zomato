@@ -22,6 +22,7 @@ RUN pip install -r requirements.lock
 # Application code and runtime config.
 COPY src ./src
 COPY ui ./ui
+COPY frontend ./frontend
 COPY .streamlit ./.streamlit
 COPY tests/eval ./tests/eval
 COPY data ./data

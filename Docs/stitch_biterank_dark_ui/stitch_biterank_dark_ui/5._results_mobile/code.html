@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BiteRank — Curated Results</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#1a1b20",
+            "surface-bright": "#38393e",
+            "surface-tint": "#e9c17b",
+            "on-tertiary-fixed-variant": "#31466f",
+            "inverse-surface": "#e3e2e8",
+            "tertiary-fixed-dim": "#b1c6f6",
+            "primary-container": "#e8c07a",
+            "secondary-fixed": "#ffdad8",
+            "on-secondary-fixed": "#410007",
+            "error": "#ffb4ab",
+            "secondary-fixed-dim": "#ffb3b0",
+            "on-tertiary-fixed": "#001a41",
+            "surface-variant": "#343439",
+            "background": "#121317",
+            "inverse-primary": "#77591e",
+            "surface-dim": "#121317",
+            "on-error-container": "#ffdad6",
+            "surface-container": "#1f1f24",
+            "primary": "#ffdda5",
+            "primary-fixed-dim": "#e9c17b",
+            "on-surface-variant": "#d1c5b4",
+            "tertiary": "#d7e2ff",
+            "on-tertiary-container": "#3d527b",
+            "surface": "#121317",
+            "on-tertiary": "#193057",
+            "tertiary-fixed": "#d8e2ff",
+            "surface-container-highest": "#343439",
+            "inverse-on-surface": "#2f3035",
+            "on-primary-fixed": "#271900",
+            "secondary": "#ffb3b0",
+            "outline-variant": "#4e4639",
+            "on-background": "#e3e2e8",
+            "tertiary-container": "#b1c6f6",
+            "surface-container-lowest": "#0d0e12",
+            "on-primary-container": "#6a4d12",
+            "outline": "#9a8f80",
+            "on-secondary": "#680010",
+            "on-primary": "#422d00",
+            "on-primary-fixed-variant": "#5d4206",
+            "error-container": "#93000a",
+            "on-secondary-fixed-variant": "#92001b",
+            "on-error": "#690005",
+            "on-secondary-container": "#ff9e9c",
+            "on-surface": "#e3e2e8",
+            "secondary-container": "#96041d",
+            "surface-container-high": "#292a2e",
+            "primary-fixed": "#ffdea8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.25rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": [
+              "Playfair Display"
+            ],
+            "headline-md": [
+              "Playfair Display"
+            ],
+            "body-md": [
+              "Plus Jakarta Sans"
+            ],
+            "caption": [
+              "Plus Jakarta Sans"
+            ],
+            "label-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-sm": [
+              "Playfair Display"
+            ],
+            "display-lg": [
+              "Playfair Display"
+            ],
+            "label-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-lg": [
+              "Playfair Display"
+            ],
+            "title-md": [
+              "Plus Jakarta Sans"
+            ],
+            "body-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "display-lg-mobile": [
+              "Playfair Display"
+            ]
+          },
+          "fontSize": {
+            "headline-lg-mobile": [
+              "26px",
+              {
+                "lineHeight": "34px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "caption": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "500"
+              }
+            ],
+            "display-lg": [
+              "44px",
+              {
+                "lineHeight": "52px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .obsidian-card {
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex justify-center">
+<!-- Mobile 390px Container -->
+<div class="w-full max-w-[390px] min-h-screen bg-surface flex flex-col relative">
+<!-- Compact Mobile TopNavBar -->
+<header class="docked full-width top-0 sticky z-30 bg-surface-container-low dark:bg-surface-container-low">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-4">
+<a class="text-headline-sm font-headline-sm text-on-surface dark:text-on-surface font-bold tracking-tight" href="#">BiteRank</a>
+<nav class="flex items-center gap-5">
+<a class="text-label-lg font-label-lg text-primary dark:text-primary font-semibold border-b-2 border-primary dark:border-primary pb-1 hover:text-primary dark:hover:text-primary transition-colors duration-200 active:scale-95 transition-all duration-150" href="#">Discover</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200 active:scale-95 transition-all duration-150" href="#">Saved</a>
+<button aria-label="User profile" class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/60 active:scale-95 transition-all duration-150" type="button">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="Portrait of a stylish young diner in a dimly lit upscale Bangalore lounge, warm golden ambient candlelight reflecting softly on their face, dark obsidian background, editorial photography style, shallow depth of field, sophisticated and relaxed evening mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcejFpGXl-ngLsacSSdpcOcHhR3cxvGLUn8Xah9UgoObm26CIGhqVJEP5wZzmx8IJwsltdjfNwf7RgTC54znS3-USHoaBKesl_So86ug8QV4bJh9osu8xARx8H2KMzJSpk_9SM6AnnTkiRA09hxV46RYB5COjYqEAeIMeBLCg9OxY8pzmQuyZ3_rRSO92UWDmZfQyJSkEjqmHl9tNHpxSiIzdaNa5Sbd9x0Z2HgT4"/>
+</button>
+</nav>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col gap-space-md px-margin pt-3 pb-8">
+<!-- Horizontally Scrollable Active Filter Chip Row -->
+<section aria-label="Active filters" class="-mx-margin px-margin overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-2 w-max py-1">
+<button class="rounded-full px-3.5 py-1.5 bg-primary-container/15 border border-primary-container/60 text-primary font-label-sm text-label-sm whitespace-nowrap active:scale-95 transition-all" type="button">
+            Indiranagar, Bangalore
+          </button>
+<button class="rounded-full px-3.5 py-1.5 bg-primary-container/15 border border-primary-container/60 text-primary font-label-sm text-label-sm whitespace-nowrap active:scale-95 transition-all" type="button">
+            Italian
+          </button>
+<button class="rounded-full px-3.5 py-1.5 bg-primary-container/15 border border-primary-container/60 text-primary font-label-sm text-label-sm whitespace-nowrap active:scale-95 transition-all" type="button">
+            Medium
+          </button>
+<button class="rounded-full px-3.5 py-1.5 bg-primary-container/15 border border-primary-container/60 text-primary font-label-sm text-label-sm whitespace-nowrap active:scale-95 transition-all" type="button">
+            3.5+ ★
+          </button>
+<button class="rounded-full px-3.5 py-1.5 bg-surface-container border border-outline-variant/50 text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap flex items-center gap-1.5 hover:border-primary/40 active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[14px]" data-icon="tune">tune</span>
+<span>Edit filters</span>
+</button>
+</div>
+</section>
+<!-- AI Summary Banner -->
+<section class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/40 obsidian-card flex flex-col gap-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[20px] mt-0.5 shrink-0" data-icon="auto_awesome" data-weight="fill" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<p class="font-headline-sm text-headline-sm text-on-surface leading-snug">
+            “High-rated Italian in Indiranagar under a medium budget. Trattoria is the safest pick for groups.”
+          </p>
+</div>
+<div class="flex items-center">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-surface-container px-2.5 py-1 border border-outline-variant/30 font-caption text-caption text-on-surface-variant">
+<span class="material-symbols-outlined text-[13px] text-primary" data-icon="spellcheck">spellcheck</span>
+            Interpreted “Italin” as Italian.
+          </span>
+</div>
+</section>
+<!-- Stacked Recommendation Cards (1–5) -->
+<section aria-label="Curated restaurant recommendations" class="flex flex-col gap-3.5">
+<!-- Card 1 -->
+<article class="bg-surface-container-low rounded-xl p-3.5 border border-outline-variant/40 obsidian-card hover:border-primary-container/40 transition-colors flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-2.5 min-w-0">
+<span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center shrink-0 mt-0.5">1</span>
+<div class="min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Trattoria</h2>
+<span class="inline-flex items-center rounded-full bg-secondary-container/40 border border-secondary/30 px-2 py-0.5 font-label-sm text-label-sm text-secondary shrink-0">4.5★</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mt-0.5">Italian · Indiranagar · ₹950 for two</p>
+</div>
+</div>
+<img alt="Trattoria signature dish" class="w-16 h-16 rounded-lg object-cover shrink-0 border border-outline-variant/30" data-alt="Wood-fired Neapolitan margherita pizza with blistered crust, fresh basil leaves, and melted buffalo mozzarella on a dark slate plate, warm candlelit fine-dining table in Indiranagar, rich obsidian shadows and golden highlights, appetizing editorial food photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByIYFMYtVlqjAjoO8kg6H1cYtAkG9enqfMLw7TDsJQrrtB3yq-DWxq2fRQ81xFhuzXpDSAkus8gkF7KzPJ-g9EHjDAusSeqfull0VCsilkL_7r9pbqS8z89O77T4oX16A3VUiAgx-s4CkBTzjVk3_KpGod4IOqpOT_UwWAIw7OhjRAPmuwTsHkz7c9KkFYdI6GvrI6F-374DJOfMY6GaVBQnMHdKs0jeKD9tlBi-8"/>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Consistently praised for wood-fired sourdough pizzas and generous family-style pasta bowls. Spacious indoor-outdoor seating makes it the most reliable choice for groups on busy evenings.
+          </p>
+</article>
+<!-- Card 2 -->
+<article class="bg-surface-container-low rounded-xl p-3.5 border border-outline-variant/40 obsidian-card hover:border-primary-container/40 transition-colors flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-2.5 min-w-0">
+<span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center shrink-0 mt-0.5">2</span>
+<div class="min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Osteria 100ft</h2>
+<span class="inline-flex items-center rounded-full bg-secondary-container/40 border border-secondary/30 px-2 py-0.5 font-label-sm text-label-sm text-secondary shrink-0">4.4★</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mt-0.5">Italian · Indiranagar · ₹1,050 for two</p>
+</div>
+</div>
+<img alt="Osteria 100ft signature dish" class="w-16 h-16 rounded-lg object-cover shrink-0 border border-outline-variant/30" data-alt="Handmade tagliatelle pasta tossed in rich black truffle butter sauce with shaved parmesan, plated in a matte charcoal ceramic bowl, moody dark restaurant lighting with warm gold rim light, luxury culinary photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLYO14H3q3bbH-JKYN7x_goGWZ2_GLwVHGTSohMbFwqdsuCd9pobzOesS2DWihsiz4tR8vOMYbeN4LJWuQNl_IWrNuG8xnZ64A2rkSmINn-EW8ls0k9fi_tHtnGUaU1-WatKgxupHnnsvND-yRfbrHiulMyRVlAADWmR6adN8kyWMMKTI7pRuuq9apbEYOI9HCjPT2sW5GiyelWcwPnlWJTwfPeu8mxnrqrxY0yZE"/>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Intimate candlelit ambiance with standout handmade tagliatelle and a focused Italian wine list. Ideal for date nights when you want quiet conversation without breaking your budget.
+          </p>
+</article>
+<!-- Card 3 -->
+<article class="bg-surface-container-low rounded-xl p-3.5 border border-outline-variant/40 obsidian-card hover:border-primary-container/40 transition-colors flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-2.5 min-w-0">
+<span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center shrink-0 mt-0.5">3</span>
+<div class="min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Bistro Chiaro</h2>
+<span class="inline-flex items-center rounded-full bg-secondary-container/40 border border-secondary/30 px-2 py-0.5 font-label-sm text-label-sm text-secondary shrink-0">4.3★</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mt-0.5">Italian · Indiranagar · ₹900 for two</p>
+</div>
+</div>
+<img alt="Bistro Chiaro signature dish" class="w-16 h-16 rounded-lg object-cover shrink-0 border border-outline-variant/30" data-alt="Creamy burrata salad with roasted heirloom cherry tomatoes, aged balsamic glaze, and toasted sourdough crostini on a dark stone table, soft evening lounge lighting, warm golden tones against deep shadows, editorial food photo." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmteKh5cF3OtGgdS4JVVKe5rCPNwyoWC8PqRI-djwmR9rntqmNClDGIU-Cxh15X35YXL0WBy88B2qTlMEh4f9BRViH4Eiy8ZBxwwD4oc6Ha2fnl9Ni2sH7ETV4GLMBW2BbuHwQkQJ7u4jZbdQR_5Ve9Hp7pyg4Gsj_EO6J84fZjPvElqSkF1sjuL44ZSolHxSW0VcZyPv5xJgA4cBqHU_3QZrmiHi6_rQ_KhLgE1Y"/>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Known for crisp burrata bruschetta and quick, attentive table service even during weekend rushes. A great mid-week pick with well-balanced portion sizes.
+          </p>
+</article>
+<!-- Card 4 -->
+<article class="bg-surface-container-low rounded-xl p-3.5 border border-outline-variant/40 obsidian-card hover:border-primary-container/40 transition-colors flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-2.5 min-w-0">
+<span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center shrink-0 mt-0.5">4</span>
+<div class="min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Via Milano</h2>
+<span class="inline-flex items-center rounded-full bg-secondary-container/40 border border-secondary/30 px-2 py-0.5 font-label-sm text-label-sm text-secondary shrink-0">4.2★</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mt-0.5">Italian · Indiranagar · ₹1,100 for two</p>
+</div>
+</div>
+<img alt="Via Milano signature dish" class="w-16 h-16 rounded-lg object-cover shrink-0 border border-outline-variant/30" data-alt="Classic Italian tiramisu dusted with dark cocoa powder served in a crystal coupe glass beside an espresso, dark obsidian tabletop, warm ambient candlelight, refined luxury dessert photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJkj89G5MIh7bS4FwD37rBbhqYOagyIPmQJvpniYOvDum5pjh-BGZ6MQ2B0O3dUOjPCi5WaOgS74PmlC_N8tYDPbz7P7YMQpeVKtoYnAjCxfoG02MFNxfMe0jnY5mfVgjzA94-Kys9ese13bQLBg_L_aFIlHTPNZBKExuNNI3EvFyF_ZZmXmPAjcW3_Vg9i-Ru2vCOTZbK5pX5Dt5mr62TEDk-v_uHpw5tB0vb-2A"/>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Long-standing neighborhood favorite offering comforting risotto and classic tiramisu. Slightly livelier atmosphere, making it a solid backup if Trattoria is full.
+          </p>
+</article>
+<!-- Card 5 -->
+<article class="bg-surface-container-low rounded-xl p-3.5 border border-outline-variant/40 obsidian-card hover:border-primary-container/40 transition-colors flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-2.5 min-w-0">
+<span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center shrink-0 mt-0.5">5</span>
+<div class="min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Casa Pomodoro</h2>
+<span class="inline-flex items-center rounded-full bg-secondary-container/40 border border-secondary/30 px-2 py-0.5 font-label-sm text-label-sm text-secondary shrink-0">4.1★</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mt-0.5">Italian · Indiranagar · ₹850 for two</p>
+</div>
+</div>
+<img alt="Casa Pomodoro signature dish" class="w-16 h-16 rounded-lg object-cover shrink-0 border border-outline-variant/30" data-alt="Golden baked lasagna al forno bubbling with rich ragu and melted mozzarella in a black cast-iron skillet, dark moody restaurant backdrop with warm amber highlights, appetizing editorial food photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjDqWS8EB1PWj5rPVc3HZxSfzc3NRUy42PxeDgv8avs9AG4HdB-bdPOSoOrvmltBy7iSs4_jF-JGewYJOXCyaa0-g-eJyw1kQn8hRNeOg7zaB5rxKI8vur_SYQfd7_tetX_10nhg8fRlnIX_etw6OcuDcdADKfcdqRn5esxFWhlV-bZcVAWzsKe42zZmpBFXNNnNZbxt2Bop4VOuPF6AXDafWyIZ5qpHrjKB3QPkg"/>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Best value in the shortlist with hearty baked lasagna and zero-fuss comfort plates. Casual courtyard seating works well for relaxed late-evening dinners.
+          </p>
+</article>
+</section>
+<!-- Footer Meta -->
+<footer class="pt-2 pb-4 text-center">
+<p class="font-caption text-caption text-outline">
+          8 shortlisted from 142 matches · 1.8 s · llama-3.1-8b
+        </p>
+</footer>
+</main>
+</div>
+</body></html>

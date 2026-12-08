@@ -1,6 +1,7 @@
 """FastAPI app.
 
 Endpoints: `POST /api/v1/recommendations`, `GET /api/v1/options`, `GET /health`, `GET /metrics`.
+The BiteRank dark UI is served at `/` from `frontend/`.
 
 Run locally::
 
@@ -18,12 +19,13 @@ from typing import Any
 from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from restaurant_recommender import __version__
 from restaurant_recommender.api.ratelimit import TokenBucketLimiter
 from restaurant_recommender.logging_config import configure_logging
-from restaurant_recommender.config import Settings, get_settings
+from restaurant_recommender.config import REPO_ROOT, Settings, get_settings
 from restaurant_recommender.data.budget import band_range_label
 from restaurant_recommender.data.store import DataUnavailableError, RestaurantStore
 from restaurant_recommender.llm.client import ChatClient, build_client
@@ -35,6 +37,7 @@ log = logging.getLogger(__name__)
 
 MAX_BODY_BYTES = 16 * 1024  # edge case OR-10
 _UNSET: Any = object()
+FRONTEND_DIR = REPO_ROOT / "frontend"
 
 
 class UTF8JSONResponse(JSONResponse):
@@ -203,6 +206,13 @@ def create_app(
             "cuisines": service.store.cuisines()[:limit],
             "budgets": {b.value: band_range_label(b) for b in Budget},
         }
+
+    if FRONTEND_DIR.is_dir():
+        @app.get("/", include_in_schema=False)
+        def spa_index():
+            return FileResponse(FRONTEND_DIR / "index.html")
+
+        app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="frontend")
 
     return app
 

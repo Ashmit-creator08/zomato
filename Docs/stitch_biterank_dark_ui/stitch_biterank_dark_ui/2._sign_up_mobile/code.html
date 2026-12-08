@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BiteRank — Create your account</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#1a1b20",
+            "surface-bright": "#38393e",
+            "surface-tint": "#e9c17b",
+            "on-tertiary-fixed-variant": "#31466f",
+            "inverse-surface": "#e3e2e8",
+            "tertiary-fixed-dim": "#b1c6f6",
+            "primary-container": "#e8c07a",
+            "secondary-fixed": "#ffdad8",
+            "on-secondary-fixed": "#410007",
+            "error": "#ffb4ab",
+            "secondary-fixed-dim": "#ffb3b0",
+            "on-tertiary-fixed": "#001a41",
+            "surface-variant": "#343439",
+            "background": "#121317",
+            "inverse-primary": "#77591e",
+            "surface-dim": "#121317",
+            "on-error-container": "#ffdad6",
+            "surface-container": "#1f1f24",
+            "primary": "#ffdda5",
+            "primary-fixed-dim": "#e9c17b",
+            "on-surface-variant": "#d1c5b4",
+            "tertiary": "#d7e2ff",
+            "on-tertiary-container": "#3d527b",
+            "surface": "#121317",
+            "on-tertiary": "#193057",
+            "tertiary-fixed": "#d8e2ff",
+            "surface-container-highest": "#343439",
+            "inverse-on-surface": "#2f3035",
+            "on-primary-fixed": "#271900",
+            "secondary": "#ffb3b0",
+            "outline-variant": "#4e4639",
+            "on-background": "#e3e2e8",
+            "tertiary-container": "#b1c6f6",
+            "surface-container-lowest": "#0d0e12",
+            "on-primary-container": "#6a4d12",
+            "outline": "#9a8f80",
+            "on-secondary": "#680010",
+            "on-primary": "#422d00",
+            "on-primary-fixed-variant": "#5d4206",
+            "error-container": "#93000a",
+            "on-secondary-fixed-variant": "#92001b",
+            "on-error": "#690005",
+            "on-secondary-container": "#ff9e9c",
+            "on-surface": "#e3e2e8",
+            "secondary-container": "#96041d",
+            "surface-container-high": "#292a2e",
+            "primary-fixed": "#ffdea8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.25rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Playfair Display"],
+            "headline-md": ["Playfair Display"],
+            "body-md": ["Plus Jakarta Sans"],
+            "caption": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Playfair Display"],
+            "display-lg": ["Playfair Display"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Playfair Display"],
+            "title-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Playfair Display"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+            "display-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-card {
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased min-h-screen flex items-center justify-center relative overflow-x-hidden">
+<!-- Ambient Background Texture & Faint Geometric Shards -->
+<div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+<img alt="" class="w-full h-full object-cover opacity-20 blur-2xl scale-110" data-alt="An atmospheric overhead close-up of an upscale candlelit fine-dining table in a dark luxury Bangalore restaurant, featuring artisanal plated dishes, crystal glassware, and warm amber bokeh highlights against deep obsidian shadows, styled in dark minimalism with warm gold and coral accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAq_0e0P8exz2g5j5omidHHs3IUOFrUUFdpa-WkMmSDycYQuO90TVXTpEOzEyHbkHyaM2MtkgNfEyAqepv78mdtz2I1gU6U_oyx_8grTysc7pZvZhhaKXJLctJwVCkahU-vLIatUWYraRjt-Vw2QPK6uaMdqVaCAX4uB3fJ0Ro3FDfyQ9abHENuuIMWAt3SRqwNjc8YGlxjwgx6zgN6jtz_9Bzjhx38CZ349cj9lI"/>
+<div class="absolute inset-0 bg-gradient-to-b from-surface-container-lowest/80 via-surface-container-lowest/75 to-surface-container-lowest/95"></div>
+<!-- Faint Geometric Shards -->
+<div class="absolute -top-16 -left-12 w-56 h-56 rotate-12 border border-on-surface/5 bg-primary/5 rounded-xl blur-sm"></div>
+<div class="absolute top-1/3 -right-20 w-64 h-64 -rotate-45 border border-on-surface/5 bg-surface-container-high/20 rounded-xl"></div>
+<div class="absolute -bottom-16 left-1/4 w-48 h-48 rotate-45 border border-primary/10 bg-primary-container/5 rounded-xl blur-sm"></div>
+</div>
+<!-- Mobile Container (390px target) -->
+<main class="relative z-10 w-full max-w-[390px] mx-auto px-margin py-space-lg flex flex-col justify-center min-h-screen">
+<!-- Dark Glass Card -->
+<section class="glass-card bg-surface-container-low/90 backdrop-blur-xl border border-on-surface/10 rounded-xl p-space-lg flex flex-col gap-space-lg">
+<!-- Brand Wordmark & Coral Fork/Star Mark -->
+<div class="flex flex-col items-center text-center gap-space-sm">
+<div class="flex items-center justify-center gap-space-xs">
+<div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center border border-on-surface/10">
+<span class="material-symbols-outlined text-secondary text-title-md" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">BiteRank</span>
+</div>
+<div class="space-y-space-xs">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Create your account</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Curated tables &amp; late-night dining in Bangalore.</p>
+</div>
+</div>
+<!-- Sign Up Form -->
+<form class="flex flex-col gap-space-md" onsubmit="event.preventDefault();">
+<!-- Name -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="name">Name</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-outline text-body-lg pointer-events-none">person</span>
+<input autocomplete="name" class="w-full min-h-[44px] h-12 pl-11 pr-4 bg-surface-container border border-on-surface/10 rounded-xl text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="name" placeholder="Aarav Mehta" required="" type="text"/>
+</div>
+</div>
+<!-- Email -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="email">Email</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-outline text-body-lg pointer-events-none">mail</span>
+<input autocomplete="email" class="w-full min-h-[44px] h-12 pl-11 pr-4 bg-surface-container border border-on-surface/10 rounded-xl text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="email" placeholder="aarav@biterank.in" required="" type="email"/>
+</div>
+</div>
+<!-- Username -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="username">Username</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-outline text-body-lg pointer-events-none">alternate_email</span>
+<input autocomplete="username" class="w-full min-h-[44px] h-12 pl-11 pr-4 bg-surface-container border border-on-surface/10 rounded-xl text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="username" placeholder="aarav_dines" required="" type="text"/>
+</div>
+</div>
+<!-- Password -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="password">Password</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-outline text-body-lg pointer-events-none">lock</span>
+<input autocomplete="new-password" class="w-full min-h-[44px] h-12 pl-11 pr-11 bg-surface-container border border-on-surface/10 rounded-xl text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="password" placeholder="••••••••" required="" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute right-3 min-w-[32px] min-h-[32px] flex items-center justify-center text-outline hover:text-on-surface transition-colors" onclick="togglePassword('password', this)" type="button">
+<span class="material-symbols-outlined text-body-lg">visibility</span>
+</button>
+</div>
+</div>
+<!-- Confirm Password -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="confirm-password">Confirm password</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-outline text-body-lg pointer-events-none">verified_user</span>
+<input autocomplete="new-password" class="w-full min-h-[44px] h-12 pl-11 pr-11 bg-surface-container border border-on-surface/10 rounded-xl text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="confirm-password" placeholder="••••••••" required="" type="password"/>
+<button aria-label="Toggle confirm password visibility" class="absolute right-3 min-w-[32px] min-h-[32px] flex items-center justify-center text-outline hover:text-on-surface transition-colors" onclick="togglePassword('confirm-password', this)" type="button">
+<span class="material-symbols-outlined text-body-lg">visibility</span>
+</button>
+</div>
+</div>
+<!-- Primary Gold Pill CTA -->
+<button class="mt-space-sm w-full min-h-[48px] rounded-full bg-primary-container text-on-primary-fixed font-label-lg text-label-lg hover:bg-primary active:scale-95 transition-all duration-150 flex items-center justify-center" type="submit">
+          Create account
+        </button>
+</form>
+<!-- Footer -->
+<p class="text-center font-body-md text-body-md text-on-surface-variant">
+        Already have an account?
+        <a class="text-primary font-label-lg text-label-lg hover:underline ml-1" href="#">Sign in</a>
+</p>
+</section>
+</main>
+<script>
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+  </script>
+</body></html>

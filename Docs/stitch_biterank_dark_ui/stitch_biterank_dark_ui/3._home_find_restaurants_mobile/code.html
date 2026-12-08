@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BiteRank — Discover Bangalore Dining</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#1a1b20",
+            "surface-bright": "#38393e",
+            "surface-tint": "#e9c17b",
+            "on-tertiary-fixed-variant": "#31466f",
+            "inverse-surface": "#e3e2e8",
+            "tertiary-fixed-dim": "#b1c6f6",
+            "primary-container": "#e8c07a",
+            "secondary-fixed": "#ffdad8",
+            "on-secondary-fixed": "#410007",
+            "error": "#ffb4ab",
+            "secondary-fixed-dim": "#ffb3b0",
+            "on-tertiary-fixed": "#001a41",
+            "surface-variant": "#343439",
+            "background": "#121317",
+            "inverse-primary": "#77591e",
+            "surface-dim": "#121317",
+            "on-error-container": "#ffdad6",
+            "surface-container": "#1f1f24",
+            "primary": "#ffdda5",
+            "primary-fixed-dim": "#e9c17b",
+            "on-surface-variant": "#d1c5b4",
+            "tertiary": "#d7e2ff",
+            "on-tertiary-container": "#3d527b",
+            "surface": "#121317",
+            "on-tertiary": "#193057",
+            "tertiary-fixed": "#d8e2ff",
+            "surface-container-highest": "#343439",
+            "inverse-on-surface": "#2f3035",
+            "on-primary-fixed": "#271900",
+            "secondary": "#ffb3b0",
+            "outline-variant": "#4e4639",
+            "on-background": "#e3e2e8",
+            "tertiary-container": "#b1c6f6",
+            "surface-container-lowest": "#0d0e12",
+            "on-primary-container": "#6a4d12",
+            "outline": "#9a8f80",
+            "on-secondary": "#680010",
+            "on-primary": "#422d00",
+            "on-primary-fixed-variant": "#5d4206",
+            "error-container": "#93000a",
+            "on-secondary-fixed-variant": "#92001b",
+            "on-error": "#690005",
+            "on-secondary-container": "#ff9e9c",
+            "on-surface": "#e3e2e8",
+            "secondary-container": "#96041d",
+            "surface-container-high": "#292a2e",
+            "primary-fixed": "#ffdea8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.25rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": [
+              "Playfair Display"
+            ],
+            "headline-md": [
+              "Playfair Display"
+            ],
+            "body-md": [
+              "Plus Jakarta Sans"
+            ],
+            "caption": [
+              "Plus Jakarta Sans"
+            ],
+            "label-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-sm": [
+              "Playfair Display"
+            ],
+            "display-lg": [
+              "Playfair Display"
+            ],
+            "label-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-lg": [
+              "Playfair Display"
+            ],
+            "title-md": [
+              "Plus Jakarta Sans"
+            ],
+            "body-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "display-lg-mobile": [
+              "Playfair Display"
+            ]
+          },
+          "fontSize": {
+            "headline-lg-mobile": [
+              "26px",
+              {
+                "lineHeight": "34px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "caption": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "500"
+              }
+            ],
+            "display-lg": [
+              "44px",
+              {
+                "lineHeight": "52px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    /* Custom subtle inner glow for dark obsidian glass cards */
+    .obsidian-card {
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Custom gold range slider */
+    input[type="range"].gold-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #292a2e;
+      outline: none;
+    }
+
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #e8c07a;
+      border: 2px solid #121317;
+      cursor: pointer;
+      box-shadow: 0 0 0 2px rgba(232, 192, 122, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].gold-slider::-webkit-slider-thumb:active {
+      transform: scale(1.1);
+    }
+
+    input[type="range"].gold-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #e8c07a;
+      border: 2px solid #121317;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- TopNavBar (Shared Component) -->
+<header class="sticky top-0 z-50 w-full bg-surface-container-low dark:bg-surface-container-low">
+<nav class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-4">
+<!-- Brand Wordmark + Coral Mark -->
+<a class="flex items-center gap-2 group" href="#">
+<span aria-hidden="true" class="w-2.5 h-2.5 rounded-full bg-secondary inline-block shrink-0"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-on-surface font-bold tracking-tight">BiteRank</span>
+</a>
+<!-- Navigation Links + Avatar -->
+<div class="flex items-center gap-5">
+<a class="font-label-lg text-label-lg text-primary dark:text-primary font-semibold border-b-2 border-primary dark:border-primary pb-1 hover:text-primary dark:hover:text-primary transition-colors duration-200 active:scale-95 transition-all duration-150" href="#">Discover</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200 active:scale-95 transition-all duration-150" href="#">Saved</a>
+<button aria-label="User profile" class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/60 shrink-0 active:scale-95 transition-all duration-150" type="button">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A close-up editorial portrait of a stylish young South Asian diner in a dimly lit upscale Bangalore lounge, warm ambient candlelight reflecting softly on their face, dark obsidian background tones with subtle warm gold highlights, sophisticated night-out luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMsV_bZ5_dIVEt7jk_M39AQ7q7LNeRppZBjsXIg0xeBf-h-9lwg8rjRYRfx-k4biNK0Hea7fMyZK2b_nIk8IdMfcNJoN0gvqvAigkqiiSmDdvH7rPWb_0xDviuiD2ofKt1guq9vl5FnXSNg9qc4oYS_Ru9kYKNrdVG8UcZQ6mzLKCFkI2GoDsBKSpvDKOiHH6LLA_mnhQrBJLP1FytMKOPZsze0EtRRYLggNZcYBM"/>
+</button>
+</div>
+</nav>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-[390px] mx-auto px-margin pt-6 pb-8 flex flex-col gap-6">
+<!-- Hero Section -->
+<section class="flex flex-col gap-2">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">
+        Where should we eat?
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Real Bangalore listings, ranked by AI for your taste.
+      </p>
+</section>
+<!-- Preference Form Card -->
+<form class="bg-surface-container-low obsidian-card border border-outline-variant/30 rounded-xl p-4 flex flex-col gap-5" id="preference-form">
+<!-- Location Searchable Select -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="location-select">Location</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-primary-container text-[20px] absolute left-3 pointer-events-none" data-icon="location_on">location_on</span>
+<input class="w-full bg-surface-container border border-outline-variant/40 rounded-xl pl-10 pr-10 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="location-select" list="bangalore-locations" placeholder="Search neighborhood…" type="text" value="Indiranagar, Bangalore"/>
+<span class="material-symbols-outlined text-outline text-[20px] absolute right-3 pointer-events-none" data-icon="expand_more">expand_more</span>
+<datalist id="bangalore-locations">
+<option value="Indiranagar, Bangalore"></option>
+<option value="Koramangala, Bangalore"></option>
+<option value="Lavelle Road, Bangalore"></option>
+<option value="Sadashivanagar, Bangalore"></option>
+<option value="JP Nagar, Bangalore"></option>
+<option value="Whitefield, Bangalore"></option>
+</datalist>
+</div>
+</div>
+<!-- Cuisine Searchable Select -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="cuisine-select">Cuisine</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-primary-container text-[20px] absolute left-3 pointer-events-none" data-icon="restaurant">restaurant</span>
+<input class="w-full bg-surface-container border border-outline-variant/40 rounded-xl pl-10 pr-10 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="cuisine-select" list="cuisine-options" placeholder="Search cuisine…" type="text" value="Any cuisine"/>
+<span class="material-symbols-outlined text-outline text-[20px] absolute right-3 pointer-events-none" data-icon="expand_more">expand_more</span>
+<datalist id="cuisine-options">
+<option value="Any cuisine"></option>
+<option value="Modern Indian"></option>
+<option value="South Indian"></option>
+<option value="Japanese &amp; Sushi"></option>
+<option value="Italian &amp; Wood-fired"></option>
+<option value="Pan-Asian"></option>
+<option value="Cocktail Bar &amp; Tapas"></option>
+</datalist>
+</div>
+</div>
+<!-- Budget Segmented Control -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Budget</span>
+<span class="font-caption text-caption text-outline">Cost is for two</span>
+</div>
+<div aria-label="Budget" class="grid grid-cols-4 gap-1.5 bg-surface-container p-1 rounded-full border border-outline-variant/30" role="radiogroup">
+<button class="budget-btn rounded-full py-1.5 px-2 font-label-sm text-label-sm bg-primary-container text-on-primary-fixed transition-all duration-150" data-budget="any" type="button">Any</button>
+<button class="budget-btn rounded-full py-1.5 px-1.5 font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all duration-150" data-budget="low" type="button">Low ≤₹500</button>
+<button class="budget-btn rounded-full py-1.5 px-1.5 font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all duration-150" data-budget="med" type="button">Med ₹501–1000</button>
+<button class="budget-btn rounded-full py-1.5 px-1.5 font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all duration-150" data-budget="high" type="button">High &gt;₹1000</button>
+</div>
+</div>
+<!-- Minimum Rating Gold Slider -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="rating-slider">Minimum rating</label>
+<div class="flex items-center gap-1 bg-surface-container px-2.5 py-0.5 rounded-full border border-outline-variant/30">
+<span class="font-label-sm text-label-sm text-primary" id="rating-value">3.5</span>
+<span class="material-symbols-outlined text-secondary text-[14px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<input class="gold-slider w-full cursor-pointer" id="rating-slider" max="5" min="0" step="0.5" type="range" value="3.5"/>
+<div class="flex justify-between font-caption text-caption text-outline">
+<span>0.0</span>
+<span>2.5</span>
+<span>5.0</span>
+</div>
+</div>
+<!-- Number of Results Stepper -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Number of results</span>
+<span class="font-caption text-caption text-outline">Curated top picks</span>
+</div>
+<div class="flex items-center gap-3 bg-surface-container border border-outline-variant/40 rounded-full px-2 py-1">
+<button aria-label="Decrease results" class="w-7 h-7 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all" id="stepper-minus" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="remove">remove</span>
+</button>
+<span class="font-label-lg text-label-lg text-on-surface w-5 text-center" id="stepper-value">5</span>
+<button aria-label="Increase results" class="w-7 h-7 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all" id="stepper-plus" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+</button>
+</div>
+</div>
+<!-- Anything Else? Input -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="anything-else">Anything else?</label>
+<input class="w-full bg-surface-container border border-outline-variant/40 rounded-xl px-3.5 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="anything-else" placeholder="family-friendly, quick service, good for groups…" type="text"/>
+</div>
+<!-- Primary Gold Pill CTA -->
+<button class="w-full min-h-[48px] rounded-full bg-primary-container text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-primary active:scale-[0.98] transition-all duration-150 mt-1" type="submit">
+<span>Find restaurants</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+<!-- Status Footer -->
+<footer class="mt-auto pt-2 text-center">
+<p class="font-caption text-caption text-outline">
+        12,000 restaurants · Groq · Llama
+      </p>
+</footer>
+</main>
+<script>
+    // Budget segmented control interaction
+    const budgetButtons = document.querySelectorAll('.budget-btn');
+    budgetButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        budgetButtons.forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary-fixed');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary-container', 'text-on-primary-fixed');
+        btn.classList.remove('text-on-surface-variant');
+      });
+    });
+
+    // Minimum rating slider interaction
+    const ratingSlider = document.getElementById('rating-slider');
+    const ratingValue = document.getElementById('rating-value');
+    ratingSlider.addEventListener('input', (e) => {
+      ratingValue.textContent = parseFloat(e.target.value).toFixed(1);
+    });
+
+    // Number of results stepper interaction (1-10)
+    const stepperMinus = document.getElementById('stepper-minus');
+    const stepperPlus = document.getElementById('stepper-plus');
+    const stepperValue = document.getElementById('stepper-value');
+    let count = 5;
+
+    stepperMinus.addEventListener('click', () => {
+      if (count > 1) {
+        count--;
+        stepperValue.textContent = count;
+      }
+    });
+
+    stepperPlus.addEventListener('click', () => {
+      if (count < 10) {
+        count++;
+        stepperValue.textContent = count;
+      }
+    });
+
+    // Prevent form submission reload for demo
+    document.getElementById('preference-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+    });
+  </script>
+</body></html>

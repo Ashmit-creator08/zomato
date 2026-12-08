@@ -8,7 +8,7 @@ Zomato-inspired service that filters a real restaurant dataset by user preferenc
 
 - [Problem statement](Docs/problemStatement.md)
 - [Architecture](Docs/architecture.md)
-- [Implementation plan](Docs/implementation-plan.md) (Phases 0–4)
+- [Implementation plan](Docs/implementation-plan.md) (Phases 0–5)
 - [Edge cases](Docs/edge-case.md)
 - [Eval plan](Docs/eval.md)
 
@@ -20,7 +20,7 @@ Zomato-inspired service that filters a real restaurant dataset by user preferenc
 | 2 | LLM client, prompts, parser, orchestration with rating fallback, REST API | `llm/`, `services/recommend.py`, `api/main.py` |
 | 3 | Streamlit UI | `ui/app.py` |
 | 4 | Groq provider, response cache, telemetry (`/metrics`), rate limiting, fuzzy locality/cuisine matching, eval harness + scorecard, prompt A/B (winner: `v2_stricter_json`) | `llm/client.py`, `services/cache.py`, `services/telemetry.py`, `api/ratelimit.py`, `data/locations.py`, `eval/`, `llm/prompts/` |
-| 1.0 | Deployment: Docker image, compose, CI, production settings | `Dockerfile`, `docker/`, `docker-compose.yml`, `.github/workflows/ci.yml` |
+| 5 | Deployment (Release 1.0): Docker image, compose, CI, production settings | `Dockerfile`, `docker/`, `docker-compose.yml`, `.github/workflows/ci.yml` |
 
 ## Quick start
 
@@ -38,11 +38,12 @@ copy .env.example .env                # macOS/Linux: cp .env.example .env
 # 3. Build the cleaned dataset (one-off, ~2-3 minutes)
 python -m restaurant_recommender.data.ingest
 
-# 4a. Demo UI (single process: calls the service in-process)
-streamlit run ui/app.py               # http://localhost:8501
+# 4a. BiteRank dark UI + REST API (same origin)
+uvicorn restaurant_recommender.api.main:app --reload --port 8000
+# UI at http://localhost:8000   API docs at http://localhost:8000/docs
 
-# 4b. REST API
-uvicorn restaurant_recommender.api.main:app --reload --port 8000   # docs at http://localhost:8000/docs
+# 4b. Optional Streamlit UI (single process: calls the service in-process)
+streamlit run ui/app.py               # http://localhost:8501
 ```
 
 To point the UI at the API instead of running the service in-process, set `RECOMMENDER_API_URL=http://localhost:8000` before `streamlit run`.
@@ -56,7 +57,7 @@ copy .env.example .env        # set GROQ_API_KEY
 docker compose up --build -d
 ```
 
-- API at <http://localhost:8000> (`/docs`, `/health`, `/metrics`); UI at <http://localhost:8501>.
+- API + BiteRank UI at <http://localhost:8000> (`/`, `/docs`, `/health`, `/metrics`); Streamlit at <http://localhost:8501>.
 - Only the API container receives `.env` (the Groq key). The UI calls the API at `http://api:8000`.
 - The image bakes in the cleaned dataset at build time (about 2–3 minutes, reading from Hugging Face). If `data/processed/restaurants.parquet` already exists locally it is copied instead.
 - Both containers have healthchecks and `restart: unless-stopped`; the UI starts once the API is healthy.
@@ -219,6 +220,7 @@ src/restaurant_recommender/
   eval/                     # checks, judges, mock LLMs, scorecard CLI
   logging_config.py         # text / JSON logging
 ui/app.py                   # Streamlit UI
+frontend/                   # BiteRank dark UI (Stitch), served by FastAPI at /
 .streamlit/config.toml      # Streamlit production config
 tests/                      # pytest suite + eval/cases.json
 Dockerfile, docker/entrypoint.sh, docker-compose.yml, .dockerignore
@@ -232,4 +234,4 @@ Docs/
 - Bangalore only, because that is the dataset's coverage.
 - Cache and rate limiter are in-process (one API instance); use Redis or a gateway for several replicas.
 - The LLM judge uses the same model family as the ranker (Groq gives this account no other production family); the heuristic judge is the cross-check.
-- React/Next.js UI is deferred (Phase 4 task 6); Streamlit remains the UI.
+- Streamlit remains as a second UI; the primary BiteRank dark UI is the static app at `/`.

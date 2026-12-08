@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BiteRank — Trattoria (#1)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#1a1b20",
+            "surface-bright": "#38393e",
+            "surface-tint": "#e9c17b",
+            "on-tertiary-fixed-variant": "#31466f",
+            "inverse-surface": "#e3e2e8",
+            "tertiary-fixed-dim": "#b1c6f6",
+            "primary-container": "#e8c07a",
+            "secondary-fixed": "#ffdad8",
+            "on-secondary-fixed": "#410007",
+            "error": "#ffb4ab",
+            "secondary-fixed-dim": "#ffb3b0",
+            "on-tertiary-fixed": "#001a41",
+            "surface-variant": "#343439",
+            "background": "#121317",
+            "inverse-primary": "#77591e",
+            "surface-dim": "#121317",
+            "on-error-container": "#ffdad6",
+            "surface-container": "#1f1f24",
+            "primary": "#ffdda5",
+            "primary-fixed-dim": "#e9c17b",
+            "on-surface-variant": "#d1c5b4",
+            "tertiary": "#d7e2ff",
+            "on-tertiary-container": "#3d527b",
+            "surface": "#121317",
+            "on-tertiary": "#193057",
+            "tertiary-fixed": "#d8e2ff",
+            "surface-container-highest": "#343439",
+            "inverse-on-surface": "#2f3035",
+            "on-primary-fixed": "#271900",
+            "secondary": "#ffb3b0",
+            "outline-variant": "#4e4639",
+            "on-background": "#e3e2e8",
+            "tertiary-container": "#b1c6f6",
+            "surface-container-lowest": "#0d0e12",
+            "on-primary-container": "#6a4d12",
+            "outline": "#9a8f80",
+            "on-secondary": "#680010",
+            "on-primary": "#422d00",
+            "on-primary-fixed-variant": "#5d4206",
+            "error-container": "#93000a",
+            "on-secondary-fixed-variant": "#92001b",
+            "on-error": "#690005",
+            "on-secondary-container": "#ff9e9c",
+            "on-surface": "#e3e2e8",
+            "secondary-container": "#96041d",
+            "surface-container-high": "#292a2e",
+            "primary-fixed": "#ffdea8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.25rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": [
+              "Playfair Display"
+            ],
+            "headline-md": [
+              "Playfair Display"
+            ],
+            "body-md": [
+              "Plus Jakarta Sans"
+            ],
+            "caption": [
+              "Plus Jakarta Sans"
+            ],
+            "label-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-sm": [
+              "Playfair Display"
+            ],
+            "display-lg": [
+              "Playfair Display"
+            ],
+            "label-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-lg": [
+              "Playfair Display"
+            ],
+            "title-md": [
+              "Plus Jakarta Sans"
+            ],
+            "body-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "display-lg-mobile": [
+              "Playfair Display"
+            ]
+          },
+          "fontSize": {
+            "headline-lg-mobile": [
+              "26px",
+              {
+                "lineHeight": "34px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "caption": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "500"
+              }
+            ],
+            "display-lg": [
+              "44px",
+              {
+                "lineHeight": "52px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-fixed overflow-hidden">
+<!-- Background: Dimmed Results Screen -->
+<div aria-hidden="true" class="relative min-h-screen w-full opacity-35 pointer-events-none select-none">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-surface-container-low dark:bg-surface-container-low docked full-width top-0">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-4">
+<div class="flex items-center gap-space-lg">
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-on-surface font-bold tracking-tight">BiteRank</span>
+<nav class="hidden md:flex items-center gap-space-lg ml-space-md">
+<a class="font-label-lg text-label-lg text-primary dark:text-primary font-semibold border-b-2 border-primary dark:border-primary pb-1" href="#">Discover</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Saved</a>
+</nav>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant/40 flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Background Results Grid -->
+<main class="max-w-7xl mx-auto px-4 md:px-8 py-space-xl">
+<div class="flex flex-col gap-space-sm mb-space-xl">
+<span class="font-label-sm text-label-sm text-primary">BANGALORE CURATED</span>
+<h1 class="font-display-lg text-display-lg text-on-surface">Top tables tonight</h1>
+<div class="flex flex-wrap gap-space-sm mt-space-sm">
+<span class="px-space-md py-space-sm rounded-full bg-primary-container/15 border border-primary-container text-primary font-label-sm text-label-sm">Indiranagar</span>
+<span class="px-space-md py-space-sm rounded-full bg-surface-container-high border border-outline-variant/30 text-on-surface-variant font-label-sm text-label-sm">Italian</span>
+<span class="px-space-md py-space-sm rounded-full bg-surface-container-high border border-outline-variant/30 text-on-surface-variant font-label-sm text-label-sm">Fine Dining</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/30 overflow-hidden">
+<div class="aspect-[16/10] bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="An intimate candlelit Italian trattoria dining room in Bangalore at night, featuring dark obsidian tables, warm golden ambient lighting, and rustic wood-fired pizzas on ceramic plates, capturing a moody luxury evening atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA__bEEcLakA0ot2KIdCNEtRLIGxt72iOpzibEoi2ek0JjA2t9oY8Jv-Lje_tpHu2xELtlD3_Ykf8eMVTb7ZxbUsq2lbq2XMHKAqXo_AGLUaXgWq8BObkFjwsAa7uMZxfawak21qwy66TLxzWFRZTlo3FoufrXDmJrQA0-bY05sQs0sQI3tEye5rXI-gmZyu_1h6UACpFK3nArlf0w1QD1WZEiMR41nMVWLGYEnyno"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-fixed font-label-sm text-label-sm">#1</span>
+</div>
+<div class="p-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Trattoria</h2>
+<p class="font-caption text-caption text-on-surface-variant mt-1">Indiranagar · ₹950 for two</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/30 overflow-hidden">
+<div class="aspect-[16/10] bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="A sleek contemporary Japanese izakaya bar in Bangalore with warm amber pendant lights, dark slate counters, and artfully plated sashimi and craft cocktails in a sophisticated, low-lit evening setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFNps0Y6LugMB37dOAPm2rafD4kGeearDLS1FdpYzbXlNhCidFIObldIMmOn7huuduYDSfKlvjiT0khPFJUmVfF253hDsi8tAo6tX5j1gJeck-Hqz2tkwJ7a0DAJ7OaP9muOnSXidVCHMejuYW5HUVzQnzFlpp86rLLiN30W-je9sKNlYK3yYRV0uXBD8mmc_hnNpogDMPNn2oB06wtEcYr-Zug5Z7ZZ0aQn-5_T4"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-fixed font-label-sm text-label-sm">#2</span>
+</div>
+<div class="p-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Naru Noodle Bar</h2>
+<p class="font-caption text-caption text-on-surface-variant mt-1">Shanthinagar · ₹1,400 for two</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/30 overflow-hidden">
+<div class="aspect-[16/10] bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="An upscale rooftop Mediterranean lounge in Bangalore illuminated by soft candlelight and warm gold accents, showcasing mezze platters and wood-grilled dishes against a deep midnight sky." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCds9pzQalKBkjGv1QpYTRiphWlYQC3ZUmoUJUJp6EbU4WdlYg_5Ox2-Rk0zzr0VvY7jSl13k2cIYN-NkG8f613lnKbtyGCr4nZj_FHCe4ZwxAzfEiiTfOlbUw7uXZMn5Bt_tMMJH9Y5cMLe1cjDyYrSYpeWOO831f2I133w-Aaj3usCSDpfHz4-5WVKdL3UwZo8-p-y-MtexXKmIycYt_7e2BGMAk7nD6hM2dCvCI"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-fixed font-label-sm text-label-sm">#3</span>
+</div>
+<div class="p-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Olive Beach</h2>
+<p class="font-caption text-caption text-on-surface-variant mt-1">Ashok Nagar · ₹2,600 for two</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Dark Backdrop -->
+<div class="fixed inset-0 bg-surface-container-lowest/80 backdrop-blur-sm z-40 flex items-center justify-end p-4 md:p-6">
+<!-- Right-Side Slide-Over Detail Drawer -->
+<aside aria-labelledby="restaurant-title" aria-modal="true" class="relative w-full max-w-2xl h-full max-h-[960px] bg-surface-container-low border border-outline-variant/40 rounded-xl shadow-2xl flex flex-col overflow-hidden" role="dialog">
+<!-- Hero Image Header -->
+<div class="relative h-60 w-full shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A moody, candlelit evening interior of an upscale Italian trattoria in Bangalore, showcasing a glowing wood-fired brick oven, dark obsidian marble tables, and a freshly plated burrata margherita pizza with truffle risotto under warm golden ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxJZCuGPVk2JEPcXK0O06jgB4riwDLl8SFPm11EZ7Exnxe3yKOxP93t7TdAKBG2jLb7zwJNHGYHVHIfnFaGUhL6DkeHmjjgpcrd94DeNaGPBwpiqr2GvHaOgPvMjpDr6C_HL2aUVeZADxJwayVtN5qm3DVWKvn8YU5cmtoDMJwutLE2SrHx5irZIqG0zL6W6CMBxKuVvzhpX8vl1tziwr1r7B4rzvlVdKzyCbmq1I"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/40 to-transparent"></div>
+<!-- Top Bar inside Hero: Rank Badge & Close Button -->
+<div class="absolute top-4 left-5 right-5 flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-fixed font-label-lg text-label-lg shadow-sm">
+            #1
+          </span>
+<button aria-label="Close restaurant details" class="w-10 h-10 rounded-full bg-surface-container-lowest/80 hover:bg-surface-container-high border border-outline-variant/50 text-on-surface flex items-center justify-center transition-colors duration-200" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<!-- Scrollable Content Body -->
+<div class="flex-1 overflow-y-auto px-6 md:px-8 pb-8 pt-2 space-y-6">
+<!-- Title, Rating Pill & Price -->
+<div class="space-y-3">
+<div class="flex flex-wrap items-start justify-between gap-3">
+<h1 class="font-display-lg text-display-lg text-on-surface" id="restaurant-title">Trattoria</h1>
+<div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-secondary-container/30 border border-secondary/30 text-secondary font-label-lg text-label-lg mt-1">
+<span>4.5 ★ (412 votes)</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-on-surface-variant font-body-lg text-body-lg">
+<span class="text-primary font-medium">₹950 for two · Medium</span>
+</div>
+<!-- Address -->
+<div class="flex items-start gap-2 text-on-surface-variant font-body-md text-body-md pt-1">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">location_on</span>
+<span>12th Main, HAL 2nd Stage, Indiranagar, Bangalore</span>
+</div>
+</div>
+<!-- Cuisines Chips -->
+<div class="space-y-2.5">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Cuisines</h2>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/40 text-on-surface font-label-sm text-label-sm">Italian</span>
+<span class="px-4 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/40 text-on-surface font-label-sm text-label-sm">Wood-Fired Pizza</span>
+<span class="px-4 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/40 text-on-surface font-label-sm text-label-sm">Pasta</span>
+</div>
+</div>
+<!-- Prominent 'Why BiteRank picked this' Section -->
+<section class="p-5 rounded-xl bg-surface-container border border-primary-container/35 space-y-2.5">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h2 class="font-title-md text-title-md text-primary">Why BiteRank picked this</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            Trattoria earns the #1 spot in Indiranagar for pairing authentic wood-fired Neapolitan technique with an intimate, candlelit dining room that feels effortlessly special. Diners consistently praise the kitchen's balance of rich, slow-simmered sauces and blistered sourdough crusts at an approachable ₹950 for two price point. Whether you are stopping by for a late-night burrata margherita or settling in for truffle mushroom risotto, the execution remains remarkably consistent across every service.
+          </p>
+</section>
+<!-- Liked Dishes Section -->
+<div class="space-y-2.5">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Liked dishes</h2>
+<div class="p-4 rounded-xl bg-surface-container border border-outline-variant/30 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0">restaurant</span>
+<p class="font-body-md text-body-md text-on-surface">Truffle Mushroom Risotto, Burrata Margherita, Tiramisu</p>
+</div>
+</div>
+<!-- Availability Chips -->
+<div class="space-y-2.5 pt-1">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Availability</h2>
+<div class="flex flex-wrap gap-2.5">
+<span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary-container/15 border border-primary-container/40 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+              Online order available
+            </span>
+<span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary-container/15 border border-primary-container/40 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">event_available</span>
+              Book table available
+            </span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</body></html>

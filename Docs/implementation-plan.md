@@ -20,6 +20,7 @@ Phase-wise plan to deliver the system described in [`problemStatement.md`](./pro
 | Recommendation Engine | LLM Ranker | Phase 2 |
 | Output Display | Presentation | Phase 3 |
 | Hardening / extensions | Cross-cutting | Phase 4 |
+| Deployment | Infrastructure | Phase 5 |
 
 ---
 
@@ -32,8 +33,9 @@ Phase-wise plan to deliver the system described in [`problemStatement.md`](./pro
 | **2** | Recommendation path | End-to-end API with LLM + fallback | Phase 1 |
 | **3** | UI & polish | Demo-ready app + docs | Phase 2 |
 | **4** | Hardening + Groq | Groq LLM, cache, telemetry, rate limit, fuzzy matching, eval harness, prompt A/B | Phase 3 |
+| **5** | Deployment (Release 1.0) | Docker image, compose, CI, production settings | Phase 4 |
 
-Phases 0–3 are required for v1. Phase 4 is optional.
+Phases 0–3 are required for v1. Phase 4 is optional. Phase 5 packages the app for a container host.
 
 ---
 
@@ -417,7 +419,8 @@ Apply in every phase:
 | Phase 1 | Notebook or script: prefs in → filtered DataFrame out |
 | Phase 2 | API response JSON with ranks + explanations |
 | Phase 3 | Full UI walkthrough for stakeholders |
-| Phase 4 | Faster repeat queries / eval scorecard |
+| Phase 4 | Groq-backed ranking + explanations; faster repeat queries / eval scorecard |
+| Phase 5 | `docker compose up --build` → API `/health` + UI |
 
 ---
 
@@ -433,20 +436,57 @@ v1 is complete when Phases **0–3** meet their exit criteria and the app can:
 
 ---
 
-## Release 1.0 — Deployment
+## Phase 5 — Deployment (Release 1.0)
 
-Phases 0–4 are complete. The release packaging:
+### Goal
 
-| Item | Implementation |
+Package Phases 0–4 as a 1.0 release: one container image, two roles (API + UI), Compose for a single host, CI, and production settings. No change to the filter-then-LLM design.
+
+### Tasks
+
+| # | Task | Implementation |
+|---|---|---|
+| 1 | **Container image** | `Dockerfile`: `python:3.12-slim`, pinned deps from `requirements.lock`, non-root user (`uid 10001`), dataset baked in at build (or ingested on first start with `INGEST_AT_BUILD=0`) |
+| 2 | **Roles** | `docker/entrypoint.sh`: `api` (uvicorn, `--proxy-headers`, `PORT` / `WEB_CONCURRENCY` / `FORWARDED_ALLOW_IPS`), `ui` (Streamlit), `ingest`, `eval` |
+| 3 | **Single-host deploy** | `docker-compose.yml`: API (holds the Groq key from `.env`) + UI (calls the API over the internal network), healthchecks and `restart: unless-stopped` |
+| 4 | **Keep secrets out of the image** | `.dockerignore` excludes `.env`, `.venv`, `.git`; `GROQ_API_KEY` only via `env_file` / platform secret |
+| 5 | **Production settings** | `LOG_FORMAT=json`, `LOG_LEVEL`, opt-in `CORS_ALLOW_ORIGINS`, `METRICS_TOKEN` for `/metrics`, `X-Request-ID` echo, `.streamlit/config.toml` (headless, no usage stats, minimal toolbar) |
+| 6 | **CI** | `.github/workflows/ci.yml`: pinned install + `pytest`, then a Docker build (`INGEST_AT_BUILD=0`) |
+| 7 | **Docs** | README Deployment section + production checklist |
+
+**Scaling note:** cache, rate limiter and metrics are per process. Run one API replica, or move them to Redis / a gateway before scaling out.
+
+### Deliverables
+
+- [x] `Dockerfile`, `docker/entrypoint.sh`, `docker-compose.yml`, `.dockerignore`
+- [x] `requirements.lock` (pinned, no local/editable paths)
+- [x] `.streamlit/config.toml`, `.github/workflows/ci.yml`
+- [x] Production settings: CORS, metrics token, request-id, JSON logs
+- [x] `tests/test_deployment.py` (packaging files, CORS, metrics auth, lockfile)
+
+### Exit criteria
+
+- `pytest tests/test_deployment.py` passes
+- `docker compose up --build` serves API at `:8000/health` and UI at `:8501` (requires Docker Desktop)
+- `.env` / `GROQ_API_KEY` never copied into the image
+- One API replica is the supported scale-out story for v1.0
+
+### Risks & mitigations
+
+| Risk | Mitigation |
 |---|---|
-| Container image | `Dockerfile`: `python:3.12-slim`, pinned deps from `requirements.lock`, non-root user, dataset baked in at build (or ingested on first start with `INGEST_AT_BUILD=0`) |
-| Roles | `docker/entrypoint.sh`: `api` (uvicorn, `--proxy-headers`, `PORT` / `WEB_CONCURRENCY` / `FORWARDED_ALLOW_IPS`), `ui` (Streamlit), `ingest`, `eval` |
-| Local / single-host deploy | `docker-compose.yml`: API (holds the Groq key from `.env`) + UI (calls the API over the internal network), both with healthchecks and restart policies |
-| Production settings | `LOG_FORMAT=json`, `LOG_LEVEL`, opt-in `CORS_ALLOW_ORIGINS`, `METRICS_TOKEN` for `/metrics`, `X-Request-ID` echo, `.streamlit/config.toml` (headless, no usage stats, minimal toolbar) |
-| CI | `.github/workflows/ci.yml`: pinned install + `pytest`, then a Docker build |
-| Scaling note | Cache, rate limiter and metrics are per process. Run one API replica, or move them to Redis / a gateway before scaling out. |
+| Docker not installed on the dev machine | Local demo still runs via venv (`uvicorn` + `streamlit`); install Docker Desktop to use Compose |
+| Hugging Face needed at image build | Bake parquet when present; `INGEST_AT_BUILD=0` defers ingest to first start |
+| Key leaked in image | `.dockerignore` + never `COPY .env`; tests assert `.env` is ignored |
+
+### Explicitly deferred
+
+- Redis-backed cache and rate limiter for multiple replicas
+- React/Next.js UI (Phase 4 task 6)
+- Model-level A/B once more Groq model families are enabled on the account
+- Managed-cloud one-click templates (Render/Railway/Cloud Run) beyond `PORT` + secret env
 
 ## Next Steps
 
-- Deploy the image to the target platform (any container host that sets `PORT`) and set `GROQ_API_KEY` there as a secret.
-- Optional follow-ups: Redis-backed cache and rate limiter for multiple replicas; React/Next.js UI (task 6); a model-level A/B once more Groq model families are enabled on the account.
+- Install Docker Desktop if needed, then `docker compose up --build -d` with `GROQ_API_KEY` in `.env`.
+- Deploy the image to any container host that sets `PORT` and store `GROQ_API_KEY` as a secret.

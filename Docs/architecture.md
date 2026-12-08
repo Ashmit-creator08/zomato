@@ -87,7 +87,7 @@ Chosen for fast delivery of an LLM + tabular-data MVP, with a clean path to a pr
 | Data load | `datasets` (Hugging Face) + pandas | Direct load from [ManikaSaini/zomato-restaurant-recommendation](https://huggingface.co/datasets/ManikaSaini/zomato-restaurant-recommendation) |
 | Persistence (v1) | In-memory DataFrame / Parquet cache on disk | Avoid DB until query patterns demand it |
 | Persistence (optional later) | SQLite / PostgreSQL | If filtering becomes heavy or multi-user write needed |
-| LLM | OpenAI-compatible API (OpenAI, Groq, Azure, or local Ollama) | Swappable via env config; structured JSON output |
+| LLM | OpenAI-compatible API; **Groq** is the Phase 4 production provider (`https://api.groq.com/openai/v1`) | Swappable via `LLM_PROVIDER`; structured JSON output |
 | Config | `.env` + pydantic-settings | Secrets and model names outside code |
 | Packaging | `pyproject.toml` / `requirements.txt` | Reproducible installs |
 
@@ -396,12 +396,21 @@ Prefer deterministic unit tests for filter/parser; mock the LLM client in orches
 - Optional summary block
 - README with run instructions
 
-### Phase 4 — Hardening (optional)
+### Phase 4 — Hardening + Groq LLM (optional)
 
+- Switch production LLM to **Groq** (`LLM_PROVIDER=groq`, `GROQ_API_KEY`; default ranker `openai/gpt-oss-120b`)
+- Groq-specific handling: 429 / TPM limits, JSON-schema output, usage telemetry
 - Response caching
 - Better locality matching
 - Telemetry / simple eval set (prefs → expected cuisine/budget adherence)
-- Swap Streamlit for React if product UI is required
+- Prompt A/B on Groq; swap Streamlit for React if product UI is required
+
+### Phase 5 — Deployment (Release 1.0)
+
+- `Dockerfile` + `docker-compose.yml` (API + UI)
+- Entrypoint roles: `api`, `ui`, `ingest`, `eval`
+- Production settings: JSON logs, CORS, metrics token, request-id
+- CI: pytest then Docker build
 
 ---
 

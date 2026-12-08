@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BiteRank — Sign in</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#1a1b20",
+            "surface-bright": "#38393e",
+            "surface-tint": "#e9c17b",
+            "on-tertiary-fixed-variant": "#31466f",
+            "inverse-surface": "#e3e2e8",
+            "tertiary-fixed-dim": "#b1c6f6",
+            "primary-container": "#e8c07a",
+            "secondary-fixed": "#ffdad8",
+            "on-secondary-fixed": "#410007",
+            "error": "#ffb4ab",
+            "secondary-fixed-dim": "#ffb3b0",
+            "on-tertiary-fixed": "#001a41",
+            "surface-variant": "#343439",
+            "background": "#121317",
+            "inverse-primary": "#77591e",
+            "surface-dim": "#121317",
+            "on-error-container": "#ffdad6",
+            "surface-container": "#1f1f24",
+            "primary": "#ffdda5",
+            "primary-fixed-dim": "#e9c17b",
+            "on-surface-variant": "#d1c5b4",
+            "tertiary": "#d7e2ff",
+            "on-tertiary-container": "#3d527b",
+            "surface": "#121317",
+            "on-tertiary": "#193057",
+            "tertiary-fixed": "#d8e2ff",
+            "surface-container-highest": "#343439",
+            "inverse-on-surface": "#2f3035",
+            "on-primary-fixed": "#271900",
+            "secondary": "#ffb3b0",
+            "outline-variant": "#4e4639",
+            "on-background": "#e3e2e8",
+            "tertiary-container": "#b1c6f6",
+            "surface-container-lowest": "#0d0e12",
+            "on-primary-container": "#6a4d12",
+            "outline": "#9a8f80",
+            "on-secondary": "#680010",
+            "on-primary": "#422d00",
+            "on-primary-fixed-variant": "#5d4206",
+            "error-container": "#93000a",
+            "on-secondary-fixed-variant": "#92001b",
+            "on-error": "#690005",
+            "on-secondary-container": "#ff9e9c",
+            "on-surface": "#e3e2e8",
+            "secondary-container": "#96041d",
+            "surface-container-high": "#292a2e",
+            "primary-fixed": "#ffdea8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.25rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": [
+              "Playfair Display"
+            ],
+            "headline-md": [
+              "Playfair Display"
+            ],
+            "body-md": [
+              "Plus Jakarta Sans"
+            ],
+            "caption": [
+              "Plus Jakarta Sans"
+            ],
+            "label-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-sm": [
+              "Playfair Display"
+            ],
+            "display-lg": [
+              "Playfair Display"
+            ],
+            "label-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-lg": [
+              "Playfair Display"
+            ],
+            "title-md": [
+              "Plus Jakarta Sans"
+            ],
+            "body-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "display-lg-mobile": [
+              "Playfair Display"
+            ]
+          },
+          "fontSize": {
+            "headline-lg-mobile": [
+              "26px",
+              {
+                "lineHeight": "34px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "caption": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "500"
+              }
+            ],
+            "display-lg": [
+              "44px",
+              {
+                "lineHeight": "52px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased min-h-screen flex items-center justify-center relative overflow-hidden selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- Full-bleed blurred fine-dining background texture -->
+<div aria-hidden="true" class="fixed inset-0 bg-cover bg-center scale-105 blur-2xl opacity-25 pointer-events-none" data-alt="An atmospheric, candlelit fine-dining table in an upscale Bangalore lounge at night, featuring artisanal plated dishes, crystal glassware, and warm amber reflections. Shot with a shallow depth of field in a dark, moody minimalist aesthetic with deep obsidian shadows, muted charcoal tones, and subtle warm gold highlights." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAg18RU5hwu-MilzuOej7T1fbDExZvES-Mb3UC40hq0UG_T3e7NpYP0jTUrFLyZ6YRwSMEZrcDbeoBHNghGd8wth3VPIA7sF1uLxtrspNAvqtZmlm1ojZLG-3ZVxB0LtBbcEetXgnnvRwTQryUzE--lxbY4GS_A0wauev0GYO4g1zWHmD6T25pgGxt6cIPX14Ec-jm7gEZfYXseylw27x733zVbetrz-XzboSBW1Kc')">
+</div>
+<!-- Dark radial vignette overlay -->
+<div aria-hidden="true" class="fixed inset-0 bg-gradient-to-b from-surface-container-lowest/80 via-surface-container-lowest/60 to-surface-container-lowest/95 pointer-events-none"></div>
+<!-- Faint geometric shards -->
+<div aria-hidden="true" class="fixed inset-0 overflow-hidden pointer-events-none">
+<div class="absolute -top-24 -left-24 w-96 h-96 border border-outline-variant/20 rotate-12 bg-gradient-to-br from-primary-container/5 to-transparent"></div>
+<div class="absolute top-1/3 -right-32 w-80 h-80 border border-outline-variant/15 -rotate-45 bg-gradient-to-tl from-surface-bright/10 to-transparent"></div>
+<div class="absolute -bottom-28 left-1/4 w-72 h-72 border border-primary-container/10 rotate-45"></div>
+</div>
+<!-- Centered Dark Glass Login Card -->
+<main class="relative z-10 w-full max-w-md mx-margin my-space-xl">
+<div class="relative bg-surface-container-low/90 backdrop-blur-xl border border-outline-variant/40 rounded-xl p-space-xl overflow-hidden">
+<!-- Subtle top-edge inner glow -->
+<div aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-on-surface/15 to-transparent pointer-events-none"></div>
+<!-- Brand Wordmark -->
+<div class="flex items-center justify-center gap-space-sm mb-space-lg">
+<span class="material-symbols-outlined text-on-secondary-container text-headline-sm" data-icon="restaurant" data-weight="fill" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">BiteRank</span>
+</div>
+<!-- Header -->
+<div class="text-center mb-space-xl">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-space-xs">Welcome back</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Sign in to access your curated evening tables.</p>
+</div>
+<!-- Login Form -->
+<form class="space-y-space-md" id="login-form" novalidate="">
+<!-- Username Field -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-space-xs" for="username">Username</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-title-md pointer-events-none" data-icon="person">person</span>
+<input autocomplete="username" class="w-full bg-surface-container border border-outline-variant/40 rounded-xl pl-11 pr-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors duration-200" id="username" name="username" placeholder="Enter your username or email" required="" type="text"/>
+</div>
+</div>
+<!-- Password Field -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-space-xs" for="password">Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-title-md pointer-events-none" data-icon="lock">lock</span>
+<input autocomplete="current-password" class="w-full bg-surface-container border border-outline-variant/40 rounded-xl pl-11 pr-11 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors duration-200" id="password" name="password" placeholder="Enter your password" required="" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors duration-150 p-1" id="toggle-password" type="button">
+<span class="material-symbols-outlined text-title-md" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<!-- Forgot Password Link -->
+<div class="flex justify-end">
+<a class="font-label-sm text-label-sm text-primary hover:text-primary-fixed transition-colors duration-200" href="#forgot-password">
+            Forgot password?
+          </a>
+</div>
+<!-- Primary CTA -->
+<button class="w-full bg-primary-container hover:bg-primary text-on-primary-fixed font-label-lg text-label-lg rounded-full py-3.5 px-6 transition-all duration-200 active:scale-95" type="submit">
+          Sign in
+        </button>
+</form>
+<!-- Divider -->
+<div class="relative flex items-center justify-center my-space-lg">
+<div class="w-full border-t border-outline-variant/30"></div>
+<span class="px-space-md bg-surface-container-low font-caption text-caption text-on-surface-variant whitespace-nowrap">Or continue with</span>
+<div class="w-full border-t border-outline-variant/30"></div>
+</div>
+<!-- Circular Social Buttons -->
+<div class="flex items-center justify-center gap-space-md">
+<button aria-label="Continue with Google" class="w-12 h-12 rounded-full bg-surface-container border border-outline-variant/40 hover:border-primary-container/60 flex items-center justify-center text-on-surface font-label-lg text-label-lg transition-all duration-200 active:scale-95" type="button">
+          G
+        </button>
+<button aria-label="Continue with Facebook" class="w-12 h-12 rounded-full bg-surface-container border border-outline-variant/40 hover:border-primary-container/60 flex items-center justify-center text-on-surface font-label-lg text-label-lg transition-all duration-200 active:scale-95" type="button">
+          f
+        </button>
+<button aria-label="Continue with X" class="w-12 h-12 rounded-full bg-surface-container border border-outline-variant/40 hover:border-primary-container/60 flex items-center justify-center text-on-surface font-label-lg text-label-lg transition-all duration-200 active:scale-95" type="button">
+          X
+        </button>
+</div>
+<!-- Footer -->
+<p class="text-center mt-space-xl font-body-md text-body-md text-on-surface-variant">
+        New here?
+        <a class="font-label-lg text-label-lg text-primary hover:text-primary-fixed transition-colors duration-200 ml-1" href="#create-account">
+          Create account
+        </a>
+</p>
+</div>
+</main>
+<script>
+    const toggleBtn = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+    const toggleIcon = toggleBtn.querySelector('.material-symbols-outlined');
+
+    toggleBtn.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+    });
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+    });
+  </script>
+</body></html>
